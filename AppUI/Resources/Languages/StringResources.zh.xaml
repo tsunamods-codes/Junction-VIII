@@ -28,7 +28,7 @@
 
   <system:String x:Key="Help">帮助</system:String>
   <system:String x:Key="HelpOpen">打开帮助文档</system:String>
-  <system:String x:Key="HelpOpenAbout">关于 Junction VIII</system:String>
+  <system:String x:Key="HelpOpenAbout">关于 融合VII</system:String>
 
   <system:String x:Key="MyMods">我的模组</system:String>
   <system:String x:Key="MyModsTooltip">右键点击“我的模组”，可以打开存放模组的文件夹</system:String>
@@ -115,7 +115,7 @@
   <system:String x:Key="GameLauncherWindowTitle">正在启动游戏……</system:String>
   <system:String x:Key="CatalogCreationWindowTitle">模组与目录创建工具</system:String>
   <system:String x:Key="GameDriverWindowTitle">配置游戏驱动设置</system:String>
-  <system:String x:Key="UnexpectedErrorWindowTitle">Junction VIII - 未知的错误！</system:String>
+  <system:String x:Key="UnexpectedErrorWindowTitle">融合VII - 未知的错误！</system:String>
   <system:String x:Key="AllowModToRun">允许加载模组吗？</system:String>
   <system:String x:Key="Warning">警告</system:String>
   <system:String x:Key="Requirements">必须的要求</system:String>
@@ -473,20 +473,20 @@
   <system:String x:Key="FailedToMoveModsToNewLibrary"
     >无法将模组文件移动到新的位置。查看日志以获取详细信息。</system:String>
   <system:String x:Key="LibraryPathCannotBeGameOrApp"
-    >存放模组的文件夹路径不能是 Junction VIII 软件根目录，也不能是游戏根目录！请使用默认路径或选择其他非上述路径。</system:String>
+    >存放模组的文件夹路径不能是 融合VII 软件根目录，也不能是游戏根目录！请使用默认路径或选择其他非上述路径。</system:String>
 
   <system:String x:Key="FailedToRegisterIroModFilesWithJunctionVIII"
-    >向 Junction VIII 注册 .iroj 模组文件失败</system:String>
+    >向 融合VII 注册 .iroj 模组文件失败</system:String>
   <system:String x:Key="FailedToUnregisterIroModFilesWithJunctionVIII"
-    >从 Junction VIII 取消注册 .iroj 模组文件失败</system:String>
+    >从 融合VII 取消注册 .iroj 模组文件失败</system:String>
   <system:String x:Key="FailedToUnregisterIrosLinksWithJunctionVIII"
-    >从 Junction VIII 取消注册 iroj:// 链接失败</system:String>
+    >从 融合VII 取消注册 iroj:// 链接失败</system:String>
   <system:String x:Key="FailedToRegisterIrosLinksWithJunctionVIII"
-    >向 Junction VIII 注册 iroj:// 链接失败</system:String>
+    >向 融合VII 注册 iroj:// 链接失败</system:String>
   <system:String x:Key="FailedToCreateJunctionVIIIContextMenuEntries"
-    >在 Windows 资源管理器中创建 Junction VIII 右键菜单项失败</system:String>
+    >在 Windows 资源管理器中创建 融合VII 右键菜单项失败</system:String>
   <system:String x:Key="FailedToRemoveJunctionVIIIContextMenuEntries"
-    >在 Windows 资源管理器中移除 Junction VIII 右键菜单项失败</system:String>
+    >在 Windows 资源管理器中移除 融合VII 右键菜单项失败</system:String>
 
   <system:String x:Key="CatalogNameWillAutoResolveOnSave">目录名称将在保存时自动解析</system:String>
   <system:String x:Key="ResolvingCatalogName">正在解析目录名称 ...</system:String>
@@ -655,11 +655,11 @@
   <system:String x:Key="AutoUpdateModsByDefault">自动升级模组</system:String>
   <system:String x:Key="IgnoreModCompatibilityRestrictions">忽略模组兼容规则</system:String>
   <system:String x:Key="CheckForJunctionVIIIUpdatesAutomatically"
-    >自动检查 Junction VIII 更新</system:String>
+    >自动检查 融合VII 更新</system:String>
 
   <system:String x:Key="OpenIrosLinksWithJunctionVIII"
-    >用 Junction VIII 打开 iroj:// 链接</system:String>
-  <system:String x:Key="OpenModFilesWithJunctionVIII">用 Junction VIII 打开模组文件</system:String>
+    >用 融合VII 打开 iroj:// 链接</system:String>
+  <system:String x:Key="OpenModFilesWithJunctionVIII">用 融合VII 打开模组文件</system:String>
   <system:String x:Key="ContextMenuInExplorer">右键菜单选项</system:String>
 
   <system:String x:Key="PathsHeader" xml:space="preserve"> 游戏路径 </system:String>
@@ -679,7 +679,7 @@
 
   <system:String x:Key="SelectFf8Exe">选择 FF8.exe</system:String>
   <system:String x:Key="SelectJunctionVIIILibraryFolder"
-    >选择 Junction VIII 存放模组的文件夹</system:String>
+    >选择 融合VII 存放模组的文件夹</system:String>
 
   <system:String x:Key="SelectSubscriptionToEdit">选择一个要修改的订阅链接</system:String>
   <system:String x:Key="SelectSubscriptionToRemove">选择一个要删除的订阅链接</system:String>
@@ -702,7 +702,7 @@
 
   <!--UnhandledErrorWindow Strings-->
   <system:String x:Key="AnUnhandledExceptionOccurredAppMustClose"
-    >出现了未处理的异常，Junction VIII 必须关闭。</system:String>
+    >出现了未处理的异常，融合VII 必须关闭。</system:String>
 
   <system:String x:Key="SelectLanguage">选择语言:</system:String>
   <system:String x:Key="English">英语</system:String>
@@ -730,9 +730,9 @@
     x:Key="FF8SteamNotInstalledCorrectly"
     xml:space="preserve">未找到用户配置文件。看起来你的 Steam 版游戏还没有运行过。
 
-接下来 Junction VIII 会为你启动原版游戏，请确保点击 Play 并至少运行一次游戏。
+接下来 融合VII 会为你启动原版游戏，请确保点击 Play 并至少运行一次游戏。
 
-完成后，请关闭游戏和启动器，最后再回到 Junction VIII 点击启动按钮重试。</system:String>
+完成后，请关闭游戏和启动器，最后再回到 融合VII 点击启动按钮重试。</system:String>
   <system:String x:Key="FileNotFoundAborting">文件丢失，出现异常 ...</system:String>
   <system:String x:Key="Ff8ExeNotFoundYouMayNeedToConfigure"
     >未找到 FF8.exe。你可能需要通过“设置 → 常规设置”菜单配置 J8。</system:String>
@@ -757,7 +757,7 @@
     x:Key="YourFf8InstallationFolderIsMissingCriticalFiles"
     xml:space="preserve">你的 FF8 安装文件夹缺少关键文件。安装 FF8 时，你可能误选了“标准安装（Standard Install）”，而游戏需要“完整安装（Maximum Install）”。
 
-Junction VIII 可以自动修复此问题。只需插入一张游戏光盘并重试即可。</system:String>
+融合VII 可以自动修复此问题。只需插入一张游戏光盘并重试即可。</system:String>
 
   <system:String x:Key="CreatingMissingRequiredDirectories"
     >正在创建缺失的必要目录 ...</system:String>
@@ -772,7 +772,7 @@ Junction VIII 可以自动修复此问题。只需插入一张游戏光盘并重
   <system:String x:Key="VerifyingFf8Exe">正在验证 ff8.exe ...</system:String>
   <system:String x:Key="VerifyingFf8LauncherExe">正在验证 FF8_Launcher.exe ...</system:String>
   <system:String x:Key="Ff8ExePathChanged"
-    >检测到游戏路径已更改，强烈建议你重启 Junction VIII。是否现在重启？</system:String>
+    >检测到游戏路径已更改，强烈建议你重启 融合VII。是否现在重启？</system:String>
   <system:String x:Key="Ff8ExeDetectedToBeDifferent"
     >检测到 ff8.exe 与预期不一致。正在创建备份并复制正确的 .exe ...</system:String>
   <system:String x:Key="FailedToCopyFf8Exe">复制 ff8.exe 失败。正在中止 ...</system:String>
@@ -1109,23 +1109,23 @@ Junction VIII 可以自动修复此问题。只需插入一张游戏光盘并重
   <system:String x:Key="AppHint8"
     >对于模组作者: 你可以在 mod.xml 中使用“OrderConstraints”命令，自定义模组加载顺序。</system:String>
   <system:String x:Key="AppHint9"
-    >对于模组作者: Junction VIII 现在支持树状图样式，方便修改模组配置。</system:String>
+    >对于模组作者: 融合VII 现在支持树状图样式，方便修改模组配置。</system:String>
   <system:String x:Key="AppHint10"
-    >对于模组作者: Junction VIII 现在支持使用 iroj://ExternalURL 外部链接格式，以便在浏览器中打开下载链接。</system:String>
+    >对于模组作者: 融合VII 现在支持使用 iroj://ExternalURL 外部链接格式，以便在浏览器中打开下载链接。</system:String>
   <system:String x:Key="AppHint11"
     >对于模组作者: 在“常规设置”中开启右键菜单选项，可以在 Windows 资源管理器中右键点击 .iroj 文件进行操作。</system:String>
   <system:String x:Key="AppHint12"
-    >对于模组作者: 你可以将上传到在线模组目录中的 .iroj 文件，打包成 .7z/RAR/zip，Junction VIII 下载它们时会自动解压缩。</system:String>
+    >对于模组作者: 你可以将上传到在线模组目录中的 .iroj 文件，打包成 .7z/RAR/zip，融合VII 下载它们时会自动解压缩。</system:String>
   <system:String x:Key="AppHint13"
     >对于模组作者: 你可以通过编程的方式修改其它模组的配置，以确保它们兼容你的模组。</system:String>
   <system:String x:Key="AppHint14"
-    >如果你将 .iroj 文件的打开方式设置为 JunctionVIII.exe，则可以在文件夹中双击 .iroj 文件，将模组快速导入 Junction VIII。</system:String>
+    >如果你将 .iroj 文件的打开方式设置为 JunctionVIII.exe，则可以在文件夹中双击 .iroj 文件，将模组快速导入 融合VII。</system:String>
   <system:String x:Key="AppHint15"
     >在“管理预设文件”界面，你可以左键双击一个预设文件，快速加载它。</system:String>
   <system:String x:Key="AppHint16"
     >打开“设置 → 预设”，选择一个预设文件，再点击上方眼睛图标，可以通过txt的方式查看预设参数。</system:String>
   <system:String x:Key="AppHint17"
-    >Junction VIII 会记住你的模组自定义配置。当前模组禁用后再开启，不会丢失自定义配置。</system:String>
+    >融合VII 会记住你的模组自定义配置。当前模组禁用后再开启，不会丢失自定义配置。</system:String>
   <system:String x:Key="AppHint18"
     >点击“还原到初始状态”，可以恢复当前模组的默认配置。</system:String>
   <system:String x:Key="AppHint19"
@@ -1146,13 +1146,13 @@ Junction VIII 可以自动修复此问题。只需插入一张游戏光盘并重
   <system:String x:Key="AppHint27">打开“设置 → 游戏驱动”，可以修改游戏画面设置。</system:String>
   <system:String x:Key="AppHint28"
     >在左侧“模组信息”界面的“版本”中，点击▼可以选择模组更新需求（自动升级、提醒或忽略）。</system:String>
-  <system:String x:Key="AppHint29">Junction VIII 会自动挂载和卸载虚拟光驱。</system:String>
+  <system:String x:Key="AppHint29">融合VII 会自动挂载和卸载虚拟光驱。</system:String>
   <system:String x:Key="AppHint30"
-    >Junction VIII 不再需要旧的游戏转换器。现已实现全面自动化！</system:String>
+    >融合VII 不再需要旧的游戏转换器。现已实现全面自动化！</system:String>
   <system:String x:Key="AppHint31"
     >你不需要再使用 FF8Config.exe。它的功能已经内置在“设置 → 游戏启动器”中。</system:String>
   <system:String x:Key="AppHint32"
-    >你知道吗？Junction VIII 1.0 版本发布于 2013 年。而 2.0 发布于 7 年后的 2020 年。</system:String>
+    >你知道吗？融合VII 1.0 版本发布于 2013 年。而 2.0 发布于 7 年后的 2020 年。</system:String>
   <system:String x:Key="AppHint33">当前加载的预设文件名称会显示在标题栏的方括号中。</system:String>
   <system:String x:Key="AppHint34">游戏驱动现已内置高DPI支持。</system:String>
   <system:String x:Key="AppHint35"
@@ -1164,11 +1164,11 @@ Junction VIII 可以自动修复此问题。只需插入一张游戏光盘并重
   <system:String x:Key="AppHint38"
     >打开“设置 → 键盘/手柄设置”，可以快速切换键盘/手柄预设。</system:String>
   <system:String x:Key="AppHint39"
-    >你知道吗？Junction VIII 支持命令行参数（switches）。</system:String>
+    >你知道吗？融合VII 支持命令行参数（switches）。</system:String>
   <system:String x:Key="AppHint40"
     >如果你拥有 2000 版游戏光盘，则可以通过“过场动画导入工具”自动导入 movies 文件夹。</system:String>
   <system:String x:Key="AppHint41"
-    >打开“设置 → 界面配色主题”，自定义你的 Junction VIII 界面颜色与背景图。</system:String>
+    >打开“设置 → 界面配色主题”，自定义你的 融合VII 界面颜色与背景图。</system:String>
   <system:String x:Key="AppHint42">你可以导出自定义界面主题并分享给其他人。</system:String>
   <system:String x:Key="AppHint43">你可以暂停和恢复部分下载。</system:String>
 

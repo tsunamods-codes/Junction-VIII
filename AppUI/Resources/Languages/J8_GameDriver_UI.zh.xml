@@ -282,7 +282,7 @@
   <Setting xsi:type="DropDown">
     <Group>高级</Group>
     <Name>内部分辨率放大倍数</Name>
-    <Description>将游戏原生分辨率640x480乘以所选的倍数，提高画面精细度，并减少缩放产生的画面瑕疵。{0}倍数越高，对显卡性能的要求也越高。{0}带 * 号的选项是性能与画质的最佳平衡点。</Description>
+    <Description>将内部 640x480 分辨率乘以所选倍数。{0}倍数越高，对显卡性能的要求越高。{0}更高的倍数可消除缩放产生的画面瑕疵，带 * 的选项是性能与图像质量的最佳平衡。</Description>
     <DefaultValue>internal_resolution_scale = 0</DefaultValue>
     <Option>
       <Text>Auto</Text>
