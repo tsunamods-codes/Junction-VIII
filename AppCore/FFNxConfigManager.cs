@@ -171,6 +171,55 @@ namespace Iros.Workshop.ConfigSettings
             return _toml != null && _toml.ContainsKey(key);
         }
 
+        public TomlTable ReadSettingsForUpdate()
+        {
+            return File.Exists(Sys.PathToFFNxToml)
+                ? TomlSerializer.Deserialize<TomlTable>(File.ReadAllText(Sys.PathToFFNxToml))
+                : null;
+        }
+
+        public void ReloadForUpdate()
+        {
+            _pathToFFNxToml = Sys.PathToFFNxToml;
+            _toml = TomlSerializer.Deserialize<TomlTable>(File.ReadAllText(_pathToFFNxToml));
+        }
+
+        public void ApplyPreviousSettings(TomlTable previousSettings)
+        {
+            if (previousSettings == null)
+                return;
+
+            foreach (var setting in previousSettings)
+            {
+                if (
+                    !_toml.TryGetValue(setting.Key, out object currentValue)
+                    || currentValue.GetType() != setting.Value.GetType()
+                )
+                    continue;
+
+                switch (setting.Value)
+                {
+                    case string:
+                    case bool:
+                    case double:
+                    case long:
+                    case TomlArray:
+                        _toml[setting.Key] = setting.Value;
+                        break;
+                    default:
+                        Sys.Message(
+                            new WMessage()
+                            {
+                                Text =
+                                    $"Could not preserve FFNx setting '{setting.Key}' because its type is not supported.",
+                                LogLevel = WMessageLogLevel.LogOnly,
+                            }
+                        );
+                        break;
+                }
+            }
+        }
+
         public void Save()
         {
             List<string> _read = File.ReadAllLines(_pathToFFNxToml).ToList();
@@ -185,60 +234,26 @@ namespace Iros.Workshop.ConfigSettings
 
                     if (_toml.ContainsKey(settingName))
                     {
-                        dynamic node = _toml[settingName];
+                        object node = _toml[settingName];
 
                         switch (node)
                         {
                             case bool b:
-                            {
-                                _write.Add($"{settingName} = {b.ToString().ToLower()}");
-                                break;
-                            }
                             case string s:
-                            {
-                                _write.Add($"{settingName} = \"{s.ToLower()}\"");
-                                break;
-                            }
                             case double d:
-                            {
-                                CultureInfo ci = (CultureInfo)CultureInfo.CurrentCulture.Clone();
-                                ci.NumberFormat.NumberDecimalSeparator = ".";
-
-                                _write.Add($"{settingName} = {((double)node).ToString("0.0", ci)}");
-                                break;
-                            }
                             case Int64 i:
-                            {
-                                if (settingName == "devtools_hotkey")
-                                {
-                                    _write.Add($"{settingName} = 0x{i.ToString("X")}");
-                                }
-                                else
-                                {
-                                    _write.Add($"{settingName} = {i.ToString()}");
-                                }
-                                break;
-                            }
                             case TomlArray ta:
                             {
-                                if (ta.Count > 0)
+                                if (node is long hotkey && settingName == "devtools_hotkey")
                                 {
-                                    if (node[0].GetType() == typeof(string))
-                                    {
-                                        _write.Add(
-                                            $"{settingName} = [\"{string.Join("\", \"", ta.Select(w => w.ToString()))}\"]"
-                                        );
-                                    }
-                                    else
-                                    {
-                                        _write.Add(
-                                            $"{settingName} = [{string.Join(", ", ta.Select(w => w.ToString()))}]"
-                                        );
-                                    }
+                                    _write.Add($"{settingName} = 0x{hotkey:X}");
                                 }
                                 else
                                 {
-                                    _write.Add($"{settingName} = []");
+                                    var setting = new TomlTable { [settingName] = node };
+                                    _write.Add(
+                                        TomlSerializer.Serialize(setting).TrimEnd('\r', '\n')
+                                    );
                                 }
                                 break;
                             }
@@ -324,7 +339,8 @@ namespace Iros.Workshop.ConfigSettings
                         string trimmedName = set[0].Trim();
                         string trimmedVal = set[1].Trim();
 
-                        Set(trimmedName, trimmedVal);
+                        if (HasKey(trimmedName))
+                            Set(trimmedName, trimmedVal);
                     }
                 }
             }
