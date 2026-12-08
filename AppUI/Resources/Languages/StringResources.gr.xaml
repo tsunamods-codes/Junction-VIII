@@ -1364,6 +1364,17 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="RightLabel">[RIGHT]</system:String>
 
   <system:String x:Key="Presets">Προεπιλογές:</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Αυτή η προεπιλογή χρησιμοποιεί παλιές αντιστοιχίσεις του σταυρού κατεύθυνσης ή το κουμπί 14, τα οποία δεν υποστηρίζονται από το FFNx. Αντιστοιχίστε ξανά αυτές τις εντολές και αποθηκεύστε την προεπιλογή. Ο σταυρός κατεύθυνσης και ο αριστερός μοχλός μοιράζονται τις ίδιες αντιστοιχίσεις κατεύθυνσης.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Αντιστοιχίστε ένα πλήκτρο πληκτρολογίου και μια είσοδο χειριστηρίου σε κάθε εντολή πριν από την αποθήκευση.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >Δεν ήταν δυνατή η αποθήκευση της προεπιλογής χειρισμού. Ελέγξτε ότι η αρχική προεπιλογή υπάρχει και ότι το νέο όνομα δεν χρησιμοποιείται ήδη.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Απορρίψτε τις μη αποθηκευμένες αλλαγές και επαναφέρετε τις αποθηκευμένες ρυθμίσεις χειρισμού της επιλεγμένης προεπιλογής.</system:String>
+  <system:String x:Key="TestRumble">Δοκιμή δόνησης</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >Δεν ήταν δυνατή η δοκιμή δόνησης του χειριστηρίου.</system:String>
   <system:String x:Key="EnablePS4ControllerSupport"
     >Ενεργοποίηση υποστήριξης χειριστηρίου PS4</system:String>
   <system:String x:Key="PS4ControllerSupportTooltip"

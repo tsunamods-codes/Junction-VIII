@@ -1350,6 +1350,17 @@ Junction VIII puede arreglar esto automáticamente por tí. Simplemente introduc
   <system:String x:Key="RightLabel">[RIGHT]</system:String>
 
   <system:String x:Key="Presets">Ajustes preestablecidos:</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Este ajuste preestablecido usa asignaciones antiguas de la cruceta o el botón 14, que FFNx no admite. Vuelve a asignar esos controles y guarda el ajuste. La cruceta y el joystick izquierdo comparten las mismas asignaciones de dirección.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Asigna una tecla y una entrada del mando a cada control antes de guardar.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >No se ha podido guardar el ajuste de controles. Comprueba que exista el ajuste de origen y que el nuevo nombre no esté en uso.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Descarta los cambios sin guardar y restaura los controles guardados del ajuste seleccionado.</system:String>
+  <system:String x:Key="TestRumble">Probar vibración</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >No se ha podido probar la vibración del mando.</system:String>
   <system:String x:Key="EnablePS4ControllerSupport">Activar Driver XInput de PS4</system:String>
   <system:String x:Key="PS4ControllerSupportTooltip"
     >Permite usar un mando de PS4 con el juego como un dispositivo XInput y controlar el ratón con el panel táctil (debe estar instalado el driver SCP)</system:String>

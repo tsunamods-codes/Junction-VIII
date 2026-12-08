@@ -370,7 +370,6 @@ namespace AppUI.Classes
             {
                 KeyScanCode = ScanCodeShort.APPS,
             },
-            // dpad is not actually supported natively in ff8. J8 intercepts the dpad input and presses the corresponding keyboard control
             new ControlInputSetting("DPAD UP", 158, GamePadButton.DPadUp, StringKey.DPadUp),
             new ControlInputSetting("DPAD DOWN", 159, GamePadButton.DPadDown, StringKey.DPadDown),
             new ControlInputSetting("DPAD LEFT", 160, GamePadButton.DPadLeft, StringKey.DPadLeft),
@@ -784,8 +783,6 @@ Joystick
         Button12,
         Button13,
         Button14,
-        LeftTrigger, // XInput devices do not treat trigger as buttons so these enums are used by XInput devices
-        RightTrigger,
         Up,
         Down,
         Left,

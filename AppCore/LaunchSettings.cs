@@ -19,13 +19,7 @@ namespace AppCore
         public bool HasDisplayedOggMusicWarning { get; set; }
         public bool HasDisplayedMovieWarning { get; set; }
 
-        public bool EnablePs4ControllerService { get; set; }
         public string SelectedGameLanguage { get; set; }
-
-        /// <summary>
-        /// True means that the launcher will poll for input from a gamepad to intercept trigger/dpad presses
-        /// </summary>
-        public bool EnableGamepadPolling { get; set; }
 
         /// <summary>
         /// File name of the ff8input.cfg file to copy to ff8 game dir
@@ -46,9 +40,7 @@ namespace AppCore
                 InGameConfigOption = "[Default] Steam KB+PlayStation (Stock).cfg",
                 HasDisplayedOggMusicWarning = false,
                 HasDisplayedMovieWarning = false,
-                EnablePs4ControllerService = false,
                 SelectedGameLanguage = GameLanguage.English,
-                EnableGamepadPolling = false,
             };
         }
     }

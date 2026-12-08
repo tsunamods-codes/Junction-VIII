@@ -1272,6 +1272,17 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
   <system:String x:Key="RightLabel">[RIGHT]</system:String>
 
   <system:String x:Key="Presets">Presets:</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >このプリセットには、FFNxがサポートしていない旧式の十字キー割り当てまたはボタン14が含まれています。これらの操作を再割り当てして、プリセットを保存してください。十字キーと左スティックは同じ方向割り当てを共有します。</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >保存する前に、すべての操作にキーボードのキーとコントローラーの入力をそれぞれ割り当ててください。</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >コントロールのプリセットを保存できませんでした。元のプリセットが存在し、新しい名前が使用されていないことを確認してください。</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >未保存の変更を破棄し、選択したプリセットに保存されている操作設定を復元します。</system:String>
+  <system:String x:Key="TestRumble">振動テスト</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >コントローラーの振動をテストできませんでした。</system:String>
   <system:String x:Key="EnablePS4ControllerSupport">Enable PS4 Controller Support</system:String>
   <system:String x:Key="PS4ControllerSupportTooltip"
     >Allows to use a PS4 controller with the game (SCP driver must be installed)</system:String>

@@ -1345,6 +1345,17 @@ Junction VIII peut réparer cela automatiquement. Il vous suffit d'insérer un d
   <system:String x:Key="RightLabel">[RIGHT]</system:String>
 
   <system:String x:Key="Presets">Préréglages :</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Ce préréglage utilise d'anciennes affectations de la croix directionnelle ou le bouton 14, que FFNx ne prend pas en charge. Réaffectez ces commandes et enregistrez le préréglage. La croix directionnelle et le stick gauche partagent les mêmes affectations directionnelles.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Attribuez une touche du clavier et une entrée de manette à chaque commande avant d'enregistrer.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >Le préréglage des commandes n'a pas pu être enregistré. Vérifiez que le préréglage source existe et que le nouveau nom n'est pas déjà utilisé.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Annulez les modifications non enregistrées et restaurez les commandes enregistrées du préréglage sélectionné.</system:String>
+  <system:String x:Key="TestRumble">Tester les vibrations</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >Impossible de tester les vibrations de la manette.</system:String>
   <system:String x:Key="EnablePS4ControllerSupport"
     >Activer le support des manettes PS4</system:String>
   <system:String x:Key="PS4ControllerSupportTooltip"

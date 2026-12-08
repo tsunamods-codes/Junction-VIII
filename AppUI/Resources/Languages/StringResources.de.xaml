@@ -1351,6 +1351,17 @@ Junction VIII kann dies automatisch für Sie reparieren. Legen Sie einfach eine 
   <system:String x:Key="RightLabel">[RIGHT]</system:String>
 
   <system:String x:Key="Presets">Voreinstellungen:</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Diese Voreinstellung verwendet alte Steuerkreuzbelegungen oder Taste 14, die von FFNx nicht unterstützt werden. Belegen Sie diese Steuerungen neu und speichern Sie die Voreinstellung. Das Steuerkreuz und der linke Stick teilen sich dieselben Richtungsbelegungen.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Weisen Sie vor dem Speichern jeder Steuerung eine Tastaturtaste und eine Controller-Eingabe zu.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >Die Steuerungsvoreinstellung konnte nicht gespeichert werden. Prüfen Sie, ob die Ausgangsvoreinstellung existiert und der neue Name noch nicht verwendet wird.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Verwerfen Sie ungespeicherte Änderungen und stellen Sie die gespeicherte Steuerung der ausgewählten Voreinstellung wieder her.</system:String>
+  <system:String x:Key="TestRumble">Vibration testen</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >Die Vibration des Controllers konnte nicht getestet werden.</system:String>
   <system:String x:Key="EnablePS4ControllerSupport">PS4 mit XInput</system:String>
   <system:String x:Key="PS4ControllerSupportTooltip"
     >Ermöglicht die Verwendung eines PS4-Controllers als XInput-Gerät und die Steuerung der Maus mit dem Controller-Touchpad im Spiel (SCP-Treiber muss installiert sein).</system:String>

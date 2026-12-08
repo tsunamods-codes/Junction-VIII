@@ -1230,6 +1230,16 @@ Junction VIII 可以自动修复此问题。只需插入一张游戏光盘并重
   <system:String x:Key="RightLabel">[右 - RIGHT]</system:String>
 
   <system:String x:Key="Presets">按键预设:</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >此预设使用了旧版方向键绑定或按钮 14，FFNx 不支持这些设置。请重新绑定这些操作并保存预设。方向键和左摇杆共用相同的方向绑定。</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >保存前，请为每个操作分别指定一个键盘按键和一个手柄输入。</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >无法保存控制预设。请检查源预设是否存在，并确认新名称尚未被使用。</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >放弃未保存的更改，并恢复所选预设中已保存的控制设置。</system:String>
+  <system:String x:Key="TestRumble">测试震动</system:String>
+  <system:String x:Key="RumbleTestFailed">无法测试控制器震动。</system:String>
   <system:String x:Key="EnablePS4ControllerSupport">启用PS4 XInput驱动</system:String>
   <system:String x:Key="PS4ControllerSupportTooltip"
     >允许使用PS4手柄作为XInput设备，并通过触摸板控制鼠标 (需要安装SCP驱动)</system:String>

@@ -1290,6 +1290,16 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
   <system:String x:Key="RightLabel">[RIGHT]</system:String>
 
   <system:String x:Key="Presets">Presets:</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >This preset uses legacy D-pad bindings or Button 14, which FFNx does not support. Remap those controls and save the preset. The D-pad and left stick share the same directional bindings.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Assign a keyboard key and controller input to every control before saving.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >The control preset could not be saved. Check that the source preset exists and the new name is unused.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Discard unsaved changes and restore the selected preset's saved controls.</system:String>
+  <system:String x:Key="TestRumble">Test Rumble</system:String>
+  <system:String x:Key="RumbleTestFailed">Could not test controller rumble.</system:String>
   <system:String x:Key="EnablePS4ControllerSupport">Enable PS4 XInput Driver</system:String>
   <system:String x:Key="PS4ControllerSupportTooltip"
     >Allows to use a PS4 controller with the game as an XInput device and control the mouse with the controller touchpad (SCP driver must be installed)</system:String>

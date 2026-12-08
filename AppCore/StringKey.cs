@@ -600,5 +600,9 @@
         GameLanguageHeader,
         ShowOnlyLanguageCompatibleItems,
         SimplifiedChinese,
+        UnsupportedGamepadBindingsWarning,
+        IncompleteControlBindingsWarning,
+        ControlPresetSaveFailed,
+        RumbleTestFailed,
     }
 }

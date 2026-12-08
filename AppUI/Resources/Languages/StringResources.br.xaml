@@ -1324,6 +1324,17 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
   <system:String x:Key="RightLabel">[RIGHT]</system:String>
 
   <system:String x:Key="Presets">Predefinições:</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Esta predefinição usa atribuições antigas do direcional ou o Botão 14, que não são suportados pelo FFNx. Reatribua esses controles e salve a predefinição. O direcional e o analógico esquerdo compartilham as mesmas atribuições de direção.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Atribua uma tecla do teclado e uma entrada do controle a cada comando antes de salvar.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >Não foi possível salvar a predefinição de controles. Verifique se a predefinição de origem existe e se o novo nome não está em uso.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Descarte as alterações não salvas e restaure os controles salvos da predefinição selecionada.</system:String>
+  <system:String x:Key="TestRumble">Testar vibração</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >Não foi possível testar a vibração do controle.</system:String>
   <system:String x:Key="EnablePS4ControllerSupport"
     >Habilitar Suporte para Controle de PS4</system:String>
   <system:String x:Key="PS4ControllerSupportTooltip"

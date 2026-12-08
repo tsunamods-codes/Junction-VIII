@@ -208,18 +208,9 @@ namespace Iros.Workshop
             get { return Path.Combine(_J8Folder, "Resources", "ulgp_v1.3.2", "ulgp.exe"); }
         }
 
-        public static string PathToVBusDriver
-        {
-            get { return Path.Combine(_J8Folder, "Resources", "VBusDriver"); }
-        }
-
         public static string PathToWinCDEmuExe
         {
             get { return Path.Combine(_J8Folder, "Resources", "WinCDEmu", "PortableWinCDEmu.exe"); }
-        }
-        public static string PathToScpDriverExe
-        {
-            get { return Path.Combine(PathToVBusDriver, "ScpDriver.exe"); }
         }
         public static string PathToFFNxToml
         {
