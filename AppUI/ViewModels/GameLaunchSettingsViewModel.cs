@@ -58,13 +58,12 @@ namespace AppUI.ViewModels
         private bool _isShowLauncherChecked;
         private VolumeSlider _lastVolumeSliderChanged;
         private bool _isSoundDevicesLoaded;
+        private bool _isMidiDevicesLoaded;
 
         private int _voiceVolumeValue;
         private int _ambientVolumeValue;
         private int _movieVolumeValue;
         private string _selectedGameLanguage;
-
-        private IDirectMusic _directMusic;
 
         private readonly List<KeyValuePair<string, string>> _gameLanguageOptions = new List<
             KeyValuePair<string, string>
@@ -118,8 +117,22 @@ namespace AppUI.ViewModels
             {
                 _isSoundDevicesLoaded = value;
                 NotifyPropertyChanged();
+                NotifyPropertyChanged(nameof(AreDevicesLoaded));
             }
         }
+
+        public bool IsMidiDevicesLoaded
+        {
+            get { return _isMidiDevicesLoaded; }
+            private set
+            {
+                _isMidiDevicesLoaded = value;
+                NotifyPropertyChanged();
+                NotifyPropertyChanged(nameof(AreDevicesLoaded));
+            }
+        }
+
+        public bool AreDevicesLoaded => IsSoundDevicesLoaded && IsMidiDevicesLoaded;
 
         public bool AutoUpdatePathChecked
         {
@@ -409,35 +422,46 @@ namespace AppUI.ViewModels
             HasLoaded = false;
             LastVolumeSliderChanged = VolumeSlider.Music;
 
-            // Initialize direct music
-            PInvoke.CoInitialize();
-            Guid CLSID_DirectMusic = new Guid("636b9f10-0c7d-11d1-95b2-0020afdc7421"); // CLSID for DirectMusic
-            HRESULT hr = PInvoke.CoCreateInstance<IDirectMusic>(
-                in CLSID_DirectMusic,
-                null,
-                CLSCTX.CLSCTX_INPROC_SERVER,
-                out _directMusic
-            );
-
-            // initialize sound devices on background task because it can take up to 1-3 seconds to loop over audio devices and get their names
-            SelectedSoundDevice = ResourceHelper.Get(StringKey.LoadingDevices);
-            InitSoundDevicesAsync();
+            string loadingDevices = ResourceHelper.Get(StringKey.LoadingDevices);
+            SoundDeviceGuids = new Dictionary<string, Guid> { { loadingDevices, Guid.Empty } };
+            MidiDeviceIDs = new Dictionary<string, Guid> { { loadingDevices, Guid.Empty } };
+            SelectedSoundDevice = loadingDevices;
+            SelectedMidiDevice = loadingDevices;
 
             if (Sys.Settings.FF8InstalledVersion != FF8Version.Original2K)
                 Sys.FFNxConfig.Reload();
 
-            InitMidiDevices();
             LoadSettings(Sys.Settings.GameLaunchSettings);
         }
 
-        internal Task InitSoundDevicesAsync()
+        internal async Task InitDevicesAsync()
         {
-            return Task.Factory.StartNew(() =>
-            {
-                InitSoundDevices();
-                SetSelectedSoundDeviceFromSettings(Sys.Settings.GameLaunchSettings);
-                IsSoundDevicesLoaded = true;
-            });
+            Task<Dictionary<string, Guid>> soundTask = Task.Run(InitSoundDevices);
+            Task<Dictionary<string, Guid>> midiTask = Task.Run(InitMidiDevices);
+            await Task.WhenAll(soundTask, midiTask);
+
+            SoundDeviceGuids = await soundTask;
+            NotifyPropertyChanged(nameof(SoundDevices));
+            SetSelectedSoundDeviceFromSettings(Sys.Settings.GameLaunchSettings);
+            IsSoundDevicesLoaded = true;
+
+            MidiDeviceIDs = await midiTask;
+            NotifyPropertyChanged(nameof(MidiDevices));
+            SetSelectedMidiDeviceFromSettings();
+            IsMidiDevicesLoaded = true;
+        }
+
+        internal void MarkDeviceLoadingFailed()
+        {
+            IsSoundDevicesLoaded = false;
+            IsMidiDevicesLoaded = false;
+            string error = ResourceHelper.Get(StringKey.Error);
+            SoundDeviceGuids = new Dictionary<string, Guid> { { error, Guid.Empty } };
+            MidiDeviceIDs = new Dictionary<string, Guid> { { error, Guid.Empty } };
+            NotifyPropertyChanged(nameof(SoundDevices));
+            NotifyPropertyChanged(nameof(MidiDevices));
+            SelectedSoundDevice = error;
+            SelectedMidiDevice = error;
         }
 
         private void LoadSettings(LaunchSettings launchSettings)
@@ -471,8 +495,10 @@ namespace AppUI.ViewModels
                     ? GameLanguage.English
                     : launchSettings.SelectedGameLanguage;
 
-            SetSelectedSoundDeviceFromSettings(launchSettings);
-            SetSelectedMidiDeviceFromSettings();
+            if (IsSoundDevicesLoaded)
+                SetSelectedSoundDeviceFromSettings(launchSettings);
+            if (IsMidiDevicesLoaded)
+                SetSelectedMidiDeviceFromSettings();
 
             GetVolumesFromRegistry();
 
@@ -506,47 +532,14 @@ namespace AppUI.ViewModels
             );
         }
 
-        private int GetMidiDeviceInRegistry()
+        private Guid GetMidiDeviceInRegistry()
         {
-            int ret = 0;
             string ff8KeyPath =
                 $"{RegistryHelper.GetKeyPath(FF8RegKey.SquareSoftKeyPath)}\\Final Fantasy VIII";
             string midiKeyPath = $"{ff8KeyPath}\\1.00";
-            Guid deviceID = new Guid(
+            return new Guid(
                 RegistryHelper.GetValue(midiKeyPath, "MIDIGUID", Guid.Empty.ToByteArray()) as byte[]
             );
-
-            DMUS_PORTCAPS caps = new DMUS_PORTCAPS();
-            unsafe
-            {
-                caps.dwSize = (uint)sizeof(DMUS_PORTCAPS);
-            }
-
-            if (deviceID != Guid.Empty)
-            {
-                while (true)
-                {
-                    try
-                    {
-                        HRESULT res = _directMusic.EnumPort((uint)ret, ref caps);
-                        if (caps.guidPort == deviceID)
-                            break;
-                        if (res.Value != 0)
-                        {
-                            // Something went wrong while trying to detect the MIDI port, fallback to default card
-                            ret = 0;
-                            break;
-                        }
-                        ret++;
-                    }
-                    catch
-                    {
-                        break;
-                    }
-                }
-            }
-
-            return ret;
         }
 
         private void GetVolumesFromRegistry()
@@ -607,18 +600,26 @@ namespace AppUI.ViewModels
         {
             try
             {
-                int MidiDevIDFromReg = GetMidiDeviceInRegistry();
-                SelectedMidiDevice = MidiDevices.ElementAt(MidiDevIDFromReg);
+                Guid deviceId = GetMidiDeviceInRegistry();
+                SelectedMidiDevice = MidiDeviceIDs
+                    .FirstOrDefault(device => device.Value == deviceId)
+                    .Key ?? MidiDevices[0];
             }
-            catch
+            catch (Exception ex)
             {
-                // Always default to first element if picking the current set one fails for some reason
-                SelectedMidiDevice = MidiDevices.ElementAt(0);
+                Logger.Warn(ex, "Failed to read the selected MIDI device; using the first device.");
+                SelectedMidiDevice = MidiDevices[0];
             }
         }
 
         internal bool SaveSettings()
         {
+            if (!AreDevicesLoaded)
+            {
+                Logger.Warn("Cannot save game launcher settings before devices have loaded.");
+                return false;
+            }
+
             try
             {
                 Sys.Settings.ProgramsToLaunchPrior = GetUpdatedProgramsToRun();
@@ -671,7 +672,7 @@ namespace AppUI.ViewModels
             }
         }
 
-        private void InitSoundDevices()
+        private Dictionary<string, Guid> InitSoundDevices()
         {
             var deviceGuids = new Dictionary<string, Guid>();
 
@@ -717,47 +718,55 @@ namespace AppUI.ViewModels
                 }
             }
 
-            SoundDeviceGuids = deviceGuids;
-            NotifyPropertyChanged(nameof(SoundDevices));
+            return deviceGuids;
         }
 
-        private DMUS_PORTCAPS GetMidiDeviceCaps(int deviceIndex)
+        private Dictionary<string, Guid> InitMidiDevices()
         {
-            DMUS_PORTCAPS caps = new DMUS_PORTCAPS();
-
+            // Create, use and release DirectMusic in the same background COM apartment.
+            unsafe
+            {
+                PInvoke.CoInitializeEx(null, COINIT.COINIT_MULTITHREADED).ThrowOnFailure();
+            }
             try
             {
-                unsafe
+                Guid classId = new Guid("636b9f10-0c7d-11d1-95b2-0020afdc7421");
+                PInvoke.CoCreateInstance<IDirectMusic>(
+                    in classId,
+                    null,
+                    CLSCTX.CLSCTX_INPROC_SERVER,
+                    out var directMusic
+                ).ThrowOnFailure();
+                try
                 {
-                    caps.dwSize = (uint)sizeof(DMUS_PORTCAPS);
+                    var deviceIDs = new Dictionary<string, Guid>();
+                    for (uint deviceIndex = 0; ; deviceIndex++)
+                    {
+                        DMUS_PORTCAPS caps = new DMUS_PORTCAPS();
+                        unsafe
+                        {
+                            caps.dwSize = (uint)sizeof(DMUS_PORTCAPS);
+                        }
+                        HRESULT result = directMusic.EnumPort(deviceIndex, ref caps);
+                        result.ThrowOnFailure();
+                        if (result.Value != 0 || caps.guidPort == Guid.Empty)
+                            break;
+                        deviceIDs.Add($"{deviceIndex}: " + caps.wszDescription.ToString(), caps.guidPort);
+                    }
+
+                    if (deviceIDs.Count == 0)
+                        deviceIDs.Add("0: Default MIDI Device", Guid.Empty);
+                    return deviceIDs;
                 }
-                _directMusic.EnumPort((uint)deviceIndex, ref caps);
+                finally
+                {
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(directMusic);
+                }
             }
-            catch (Exception e)
+            finally
             {
-                Logger.Error(e);
+                PInvoke.CoUninitialize();
             }
-
-            return caps;
-        }
-
-        private void InitMidiDevices()
-        {
-            var deviceIDs = new Dictionary<string, Guid>();
-
-            int deviceIndex = 0;
-            while (true)
-            {
-                DMUS_PORTCAPS caps = GetMidiDeviceCaps(deviceIndex);
-
-                if (caps.guidPort == Guid.Empty)
-                    break;
-                deviceIDs.Add($"{deviceIndex}: " + caps.wszDescription.ToString(), caps.guidPort);
-                deviceIndex++;
-            }
-
-            MidiDeviceIDs = deviceIDs;
-            NotifyPropertyChanged(nameof(MidiDevices));
         }
 
         /// <summary>
