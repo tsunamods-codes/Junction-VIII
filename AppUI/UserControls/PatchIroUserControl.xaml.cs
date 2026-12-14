@@ -58,7 +58,7 @@ namespace AppUI.UserControls
         private void btnBrowseIrop_Click(object sender, RoutedEventArgs e)
         {
             string saveFile = FileDialogHelper.OpenSaveDialog(
-                ".iroj patch (*.irojp)|*.irojp",
+                $"{ResourceHelper.Get(StringKey.IroPatchFiles)}|*.irojp",
                 ResourceHelper.Get(StringKey.SaveAsIropTitle)
             );
 

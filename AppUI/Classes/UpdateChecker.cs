@@ -99,7 +99,7 @@ namespace AppUI.Classes
                 SaveFilePath = GetUpdateInfoPath(),
                 Category = DownloadCategory.AppUpdate,
                 ItemName =
-                    $"{ResourceHelper.Get(StringKey.CheckingForUpdatesUsingChannel)} {channel.ToString()}",
+                    $"{ResourceHelper.Get(StringKey.CheckingForUpdatesUsingChannel)} {LocalizedOptionConverter.GetDisplayName(channel)}",
             };
 
             download.IProc = new Install.InstallProcedureCallback(e =>
@@ -146,8 +146,11 @@ namespace AppUI.Classes
                             case 0: // SAME
                                 if (manualCheck)
                                     MessageDialogWindow.Show(
-                                        "Junction VIII version is up to date!",
-                                        "No update found",
+                                        string.Format(
+                                            ResourceHelper.Get(StringKey.UpdateVersionCurrent),
+                                            "Junction VIII"
+                                        ),
+                                        ResourceHelper.Get(StringKey.UpdateNoUpdateFound),
                                         System.Windows.MessageBoxButton.OK,
                                         System.Windows.MessageBoxImage.Information
                                     );
@@ -156,8 +159,15 @@ namespace AppUI.Classes
                                 if (
                                     MessageDialogWindow
                                         .Show(
-                                            $"Your Junction VIII version is newer than the one being offered by your channel management setting.\n\nCurrently installed: {curVersion.ToString()}\nVersion being offered: {newVersion.ToString()}\n\nContinue with the downgrade?",
-                                            "Update found!",
+                                            string.Format(
+                                                ResourceHelper.Get(
+                                                    StringKey.UpdateDowngradeConfirm
+                                                ),
+                                                "Junction VIII",
+                                                curVersion,
+                                                newVersion
+                                            ),
+                                            ResourceHelper.Get(StringKey.UpdateFound),
                                             System.Windows.MessageBoxButton.YesNo,
                                             System.Windows.MessageBoxImage.Question
                                         )
@@ -173,16 +183,22 @@ namespace AppUI.Classes
                     catch (Exception)
                     {
                         MessageDialogWindow.Show(
-                            "Something went wrong while checking for Junction VIII updates. Please try again later.",
-                            "Error",
+                            string.Format(
+                                ResourceHelper.Get(StringKey.UpdateCheckFailed),
+                                "Junction VIII"
+                            ),
+                            ResourceHelper.Get(StringKey.Error),
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Error
                         );
                         Sys.Message(
                             new WMessage()
                             {
-                                Text =
-                                    $"Could not parse the Junction VIII release json at {GetUpdateChannel(channel)}",
+                                Text = string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateParseFailedStatus),
+                                    "Junction VIII",
+                                    GetUpdateChannel(channel)
+                                ),
                                 LoggedException = e.Error,
                             }
                         );
@@ -191,16 +207,22 @@ namespace AppUI.Classes
                 else
                 {
                     MessageDialogWindow.Show(
-                        "Something went wrong while checking for Junction VIII updates. Please try again later.",
-                        "Error",
+                        string.Format(
+                            ResourceHelper.Get(StringKey.UpdateCheckFailed),
+                            "Junction VIII"
+                        ),
+                        ResourceHelper.Get(StringKey.Error),
                         System.Windows.MessageBoxButton.OK,
                         System.Windows.MessageBoxImage.Error
                     );
                     Sys.Message(
                         new WMessage()
                         {
-                            Text =
-                                $"Could not fetch for Junction VIII updates at {GetUpdateChannel(channel)}",
+                            Text = string.Format(
+                                ResourceHelper.Get(StringKey.UpdateFetchFailedStatus),
+                                "Junction VIII",
+                                GetUpdateChannel(channel)
+                            ),
                             LoggedException = e.Error,
                         }
                     );
@@ -224,7 +246,11 @@ namespace AppUI.Classes
                         url.Substring(url.LastIndexOf("/") + 1)
                     ),
                     Category = DownloadCategory.AppUpdate,
-                    ItemName = $"Downloading Junction VIII Update {url}...",
+                    ItemName = string.Format(
+                        ResourceHelper.Get(StringKey.UpdateDownloadingFrom),
+                        "Junction VIII",
+                        url
+                    ),
                 };
 
                 download.IProc = new Install.InstallProcedureCallback(e =>
@@ -236,16 +262,22 @@ namespace AppUI.Classes
                         SwitchToModPanel();
 
                         MessageDialogWindow.Show(
-                            $"Successfully downloaded version {version}.\n\nWe will now start the update process. Junction VIII will restart automatically when the update is completed.\n\nEnjoy!",
-                            "Success",
+                            string.Format(
+                                ResourceHelper.Get(StringKey.AppUpdateDownloaded),
+                                version
+                            ),
+                            ResourceHelper.Get(StringKey.UpdateSuccess),
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Information
                         );
                         Sys.Message(
                             new WMessage()
                             {
-                                Text =
-                                    $"Successfully extracted the Junction VIII version {version}. Ready to launch the update.",
+                                Text = string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateExtractedStatus),
+                                    "Junction VIII",
+                                    version
+                                ),
                             }
                         );
 
@@ -254,15 +286,22 @@ namespace AppUI.Classes
                     else
                     {
                         MessageDialogWindow.Show(
-                            "Something went wrong while downloading the Junction VIII update. Please try again later.",
-                            "Error",
+                            string.Format(
+                                ResourceHelper.Get(StringKey.UpdateDownloadFailed),
+                                "Junction VIII"
+                            ),
+                            ResourceHelper.Get(StringKey.Error),
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Error
                         );
                         Sys.Message(
                             new WMessage()
                             {
-                                Text = $"Could not download the Junction VIII update {url}",
+                                Text = string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateDownloadFailedStatus),
+                                    "Junction VIII",
+                                    url
+                                ),
                                 LoggedException = e.Error,
                             }
                         );
@@ -274,8 +313,8 @@ namespace AppUI.Classes
             else
             {
                 MessageDialogWindow.Show(
-                    "Something went wrong while downloading the Junction VIII update. Please try again later.",
-                    "Error",
+                    string.Format(ResourceHelper.Get(StringKey.UpdateDownloadFailed), "Junction VIII"),
+                    ResourceHelper.Get(StringKey.Error),
                     System.Windows.MessageBoxButton.OK,
                     System.Windows.MessageBoxImage.Error
                 );
@@ -325,15 +364,15 @@ namespace AppUI.Classes
             catch (Exception e)
             {
                 MessageDialogWindow.Show(
-                    "Something went wrong while trying to update Junction VIII. See the error log for more details.",
-                    "Error",
+                    ResourceHelper.Get(StringKey.AppUpdateRunFailed),
+                    ResourceHelper.Get(StringKey.Error),
                     System.Windows.MessageBoxButton.OK,
                     System.Windows.MessageBoxImage.Error
                 );
                 Sys.Message(
                     new WMessage()
                     {
-                        Text = $"Error while trying to update Junction VIII",
+                        Text = ResourceHelper.Get(StringKey.AppUpdateRunFailed),
                         LoggedException = e,
                     }
                 );

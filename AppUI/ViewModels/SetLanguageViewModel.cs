@@ -85,6 +85,7 @@ namespace AppUI.ViewModels
                 Sys.Settings.AppLanguage = LanguagesMap[SelectedLanguage];
 
                 (App.Current as AppUI.App).SetLanguageDictionary(Sys.Settings.AppLanguage);
+                GeneralSettingsViewModel.RefreshExplorerContextMenuCaptions();
             }
             catch (Exception e)
             {

@@ -39,7 +39,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedSoundDevice, FallbackValue='Auto-switch (Windows default)'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedSoundDevice}"
           Margin="0,0,15,0"
           TextWrapping="NoWrap"
           TextTrimming="CharacterEllipsis"
@@ -85,7 +85,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedMidiDevice, FallbackValue='0: Default MIDI Device'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedMidiDevice}"
           Margin="0,0,15,0"
           TextWrapping="NoWrap"
           TextTrimming="CharacterEllipsis"

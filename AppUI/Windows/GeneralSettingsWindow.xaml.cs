@@ -66,7 +66,7 @@ namespace AppUI.Windows
             }
 
             string exePath = FileDialogHelper.BrowseForFile(
-                "*.exe|*.exe",
+                $"{ResourceHelper.Get(StringKey.Ff8ExecutableFiles)}|*.exe",
                 ResourceHelper.Get(StringKey.SelectFf8Exe),
                 initialDir
             );
