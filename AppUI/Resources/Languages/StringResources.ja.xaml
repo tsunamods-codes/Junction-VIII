@@ -173,7 +173,6 @@
 
   <system:String x:Key="OutputFolderLabel">Output Folder:</system:String>
 
-
   <system:String x:Key="Extract">Extract</system:String>
 
   <!--Configure Mod Window-->
@@ -235,7 +234,6 @@ Click 'Yes' to download the new installer and begin the update process.
 作者を信頼し、リスクを理解している場合にのみ、このModを有効にしてください。このコードの実行は自己責任となります。
 
 それでもこのModを有効にしますか？</system:String>
-
 
   <system:String x:Key="SubscriptionIsAlreadyAdded"
     >The subscription {0} is already added.</system:String>
@@ -505,10 +503,7 @@ Click 'Cancel' to stop the process.</system:String>
   <system:String x:Key="EnterPathToFolderContainingIroFilesOrModFolders"
     >Enter a path to a folder containing .iroj files and/or mod folders.</system:String>
 
-
-
   <system:String x:Key="Info">Info</system:String>
-
 
   <!--OpenProfileWindow Strings-->
   <system:String x:Key="LoadProfile">Load Profile</system:String>
@@ -597,7 +592,6 @@ Click 'Cancel' to stop the process.</system:String>
   <system:String x:Key="UnpackingComplete">Unpacking complete!</system:String>
 
   <system:String x:Key="Add">Add</system:String>
-
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="FailedToReadRequiredSpecXmlFile"
@@ -980,7 +974,6 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
   <system:String x:Key="NoDownloadSelected">No download selected.</system:String>
   <system:String x:Key="SelectAModFirst">Select a mod first.</system:String>
 
-
   <system:String x:Key="ModNotActiveOnlyActivatedModsCanBeConfigured"
     >Mod is not active. Only activated mods can be configured.</system:String>
 
@@ -1023,7 +1016,6 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
     >Mod {0}, setting {1} - no compatible option can be found. The following mods all restrict how it can be configured:\n\n{2}</system:String>
   <system:String x:Key="ModChangedSettingTo">Mod {0} - changed setting {1} to {2}</system:String>
 
-
   <system:String x:Key="SaveAsIroTitle">Save As .iroj</system:String>
   <system:String x:Key="SaveAsIropTitle">Save As .irojp</system:String>
 
@@ -1031,7 +1023,6 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
     >Select the folder that contains all the mod files you want to pack into the IRO archive.</system:String>
   <system:String x:Key="SelectFolderToOutputUnpackedFiles"
     >Select a folder to output unpacked files.</system:String>
-
 
   <system:String x:Key="GameLauncherSettings">Game Launcher Settings</system:String>
 
@@ -1146,8 +1137,6 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
 
   <system:String x:Key="ModManagerForFinalFantasy7">Mod Manager for Final Fantasy 8</system:String>
 
-
-
   <system:String x:Key="Miscellaneous">Miscellaneous</system:String>
   <system:String x:Key="Animations">Animations</system:String>
   <system:String x:Key="BattleModels">Battle Models</system:String>
@@ -1260,32 +1249,48 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
   <system:String x:Key="ControlsSaved">操作設定を保存しました</system:String>
   <system:String x:Key="ControlsUpdated">ゲーム内の操作設定を更新しました</system:String>
   <system:String x:Key="PrimaryDisplay">プライマリディスプレイ</system:String>
-  <system:String x:Key="ModUnavailableForGameLanguage">選択したゲーム言語では利用できません。</system:String>
+  <system:String x:Key="ModUnavailableForGameLanguage"
+    >選択したゲーム言語では利用できません。</system:String>
   <system:String x:Key="UpdateNoUpdateFound">更新は見つかりませんでした</system:String>
   <system:String x:Key="UpdateFound">更新が見つかりました！</system:String>
   <system:String x:Key="UpdateVersionCurrent">{0}は最新バージョンです！</system:String>
-  <system:String x:Key="UpdateDowngradeConfirm">インストール済みの{0}は、選択したチャンネルで提供されているバージョンより新しいものです。\n\nインストール済み：{1}\n提供バージョン：{2}\n\n古いバージョンをインストールしますか？</system:String>
-  <system:String x:Key="UpdateCheckFailed">{0}の更新確認中にエラーが発生しました。後でもう一度お試しください。</system:String>
-  <system:String x:Key="FFNxUpdateConfirm">新しいFFNxドライバーが見つかりました！\n\nインストール済み：{0}\n新しいバージョン：{1}\n\n更新しますか？</system:String>
+  <system:String x:Key="UpdateDowngradeConfirm"
+    >インストール済みの{0}は、選択したチャンネルで提供されているバージョンより新しいものです。\n\nインストール済み：{1}\n提供バージョン：{2}\n\n古いバージョンをインストールしますか？</system:String>
+  <system:String x:Key="UpdateCheckFailed"
+    >{0}の更新確認中にエラーが発生しました。後でもう一度お試しください。</system:String>
+  <system:String x:Key="FFNxUpdateConfirm"
+    >新しいFFNxドライバーが見つかりました！\n\nインストール済み：{0}\n新しいバージョン：{1}\n\n更新しますか？</system:String>
   <system:String x:Key="UpdateSuccess">成功</system:String>
   <system:String x:Key="UpdateDownloadingFrom">{0}の更新をダウンロード中：{1}...</system:String>
-  <system:String x:Key="UpdateDownloadFailed">{0}の更新のダウンロード中にエラーが発生しました。後でもう一度お試しください。</system:String>
-  <system:String x:Key="UpdateInstallFailed">{0}の更新のインストール中にエラーが発生しました。後でもう一度お試しください。</system:String>
-  <system:String x:Key="UpdateInstalled">{0}をバージョン{1}に更新しました。\n\nお楽しみください！</system:String>
+  <system:String x:Key="UpdateDownloadFailed"
+    >{0}の更新のダウンロード中にエラーが発生しました。後でもう一度お試しください。</system:String>
+  <system:String x:Key="UpdateInstallFailed"
+    >{0}の更新のインストール中にエラーが発生しました。後でもう一度お試しください。</system:String>
+  <system:String x:Key="UpdateInstalled"
+    >{0}をバージョン{1}に更新しました。\n\nお楽しみください！</system:String>
   <system:String x:Key="UpdateInstalledStatus">{0}をバージョン{1}に更新しました</system:String>
-  <system:String x:Key="UpdateExtractedStatus">{0}のバージョン{1}を展開しました。更新を開始できます。</system:String>
-  <system:String x:Key="AppUpdateDownloaded">バージョン{0}のダウンロードが完了しました。\n\n更新を開始します。更新が完了するとJunction VIIIが自動的に再起動します。\n\nお楽しみください！</system:String>
-  <system:String x:Key="AppUpdateRunFailed">Junction VIIIの更新中にエラーが発生しました。詳細はエラーログを確認してください。</system:String>
-  <system:String x:Key="UpdateParseFailedStatus">{1}にある{0}のリリースJSONを解析できませんでした</system:String>
-  <system:String x:Key="UpdateFetchFailedStatus">{1}から{0}の更新情報を取得できませんでした</system:String>
-  <system:String x:Key="UpdateDownloadFailedStatus">{0}の更新をダウンロードできませんでした：{1}</system:String>
-  <system:String x:Key="UpdateInstallFailedStatus">{0}の更新をインストールできませんでした：{1}</system:String>
+  <system:String x:Key="UpdateExtractedStatus"
+    >{0}のバージョン{1}を展開しました。更新を開始できます。</system:String>
+  <system:String x:Key="AppUpdateDownloaded"
+    >バージョン{0}のダウンロードが完了しました。\n\n更新を開始します。更新が完了するとJunction VIIIが自動的に再起動します。\n\nお楽しみください！</system:String>
+  <system:String x:Key="AppUpdateRunFailed"
+    >Junction VIIIの更新中にエラーが発生しました。詳細はエラーログを確認してください。</system:String>
+  <system:String x:Key="UpdateParseFailedStatus"
+    >{1}にある{0}のリリースJSONを解析できませんでした</system:String>
+  <system:String x:Key="UpdateFetchFailedStatus"
+    >{1}から{0}の更新情報を取得できませんでした</system:String>
+  <system:String x:Key="UpdateDownloadFailedStatus"
+    >{0}の更新をダウンロードできませんでした：{1}</system:String>
+  <system:String x:Key="UpdateInstallFailedStatus"
+    >{0}の更新をインストールできませんでした：{1}</system:String>
   <system:String x:Key="FFNxFetchingLatest">チャンネル{0}から最新のFFNxを取得中...</system:String>
   <system:String x:Key="FFNxCheckingChannel">チャンネル{0}のFFNx更新を確認中...</system:String>
   <system:String x:Key="ReShadeMoreInformation">詳細は{0}をご覧ください。</system:String>
   <system:String x:Key="LibraryLocationChanged">ライブラリの場所が変更されました</system:String>
-  <system:String x:Key="FFNxDownloadingTo">チャンネル{0}から最新のFFNxを{1}にダウンロードして展開中...</system:String>
-  <system:String x:Key="FFNxInstallFailedSeeLog">FFNxのインストール中にエラーが発生しました。ログを確認してください。</system:String>
+  <system:String x:Key="FFNxDownloadingTo"
+    >チャンネル{0}から最新のFFNxを{1}にダウンロードして展開中...</system:String>
+  <system:String x:Key="FFNxInstallFailedSeeLog"
+    >FFNxのインストール中にエラーが発生しました。ログを確認してください。</system:String>
   <system:String x:Key="SelectFileDialogTitle">ファイルを選択</system:String>
   <system:String x:Key="SaveNewFileDialogTitle">新しいファイルを保存</system:String>
   <system:String x:Key="DoNotAskAgain">次回から確認しない</system:String>
@@ -1314,55 +1319,82 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
   <system:String x:Key="ModBatchImportError">Modをインポートできませんでした：{0}</system:String>
   <system:String x:Key="PatchApplying">パッチファイル {0} を適用しています</system:String>
   <system:String x:Key="PatchApplied">パッチ {0} を適用しました</system:String>
-  <system:String x:Key="PatchFailedCheckLog">パッチ {0} を適用できませんでした。詳細はアプリケーションログを確認してください。</system:String>
+  <system:String x:Key="PatchFailedCheckLog"
+    >パッチ {0} を適用できませんでした。詳細はアプリケーションログを確認してください。</system:String>
   <system:String x:Key="PatchFailedWithError">パッチ {0} を適用できませんでした：{1}</system:String>
   <system:String x:Key="MegaLoginFailed">MEGAにログインできませんでした：{0}</system:String>
   <system:String x:Key="MegaNodeNotFound">{0} のMEGAノードが見つかりませんでした</system:String>
-  <system:String x:Key="ControllerJoystickSetupFailed">SDLジョイスティックの設定に失敗しました：{0}</system:String>
-  <system:String x:Key="ControllerGamepadInitFailed">SDLゲームパッドの初期化に失敗しました：{0}</system:String>
-  <system:String x:Key="ControllerGamePathRequired">コントローラーの入力を割り当てる前に、FF8の実行ファイルのパスを設定してください。</system:String>
-  <system:String x:Key="ControllerGamePathDirectoryRequired">FF8の実行ファイルのパスにはゲームフォルダーを含めてください。</system:String>
-  <system:String x:Key="ControllerMappingsLoadFailed">SDLゲームパッドの割り当てを読み込めませんでした：{0}</system:String>
-  <system:String x:Key="ControllerEnumerationFailed">SDLコントローラーの一覧取得に失敗しました：{0}</system:String>
-  <system:String x:Key="ControllerCannotRumble">選択したコントローラーは振動に対応していません。</system:String>
-  <system:String x:Key="ControllerHapticTestFailed">SDLハプティクステストに失敗しました：{0}</system:String>
+  <system:String x:Key="ControllerJoystickSetupFailed"
+    >SDLジョイスティックの設定に失敗しました：{0}</system:String>
+  <system:String x:Key="ControllerGamepadInitFailed"
+    >SDLゲームパッドの初期化に失敗しました：{0}</system:String>
+  <system:String x:Key="ControllerGamePathRequired"
+    >コントローラーの入力を割り当てる前に、FF8の実行ファイルのパスを設定してください。</system:String>
+  <system:String x:Key="ControllerGamePathDirectoryRequired"
+    >FF8の実行ファイルのパスにはゲームフォルダーを含めてください。</system:String>
+  <system:String x:Key="ControllerMappingsLoadFailed"
+    >SDLゲームパッドの割り当てを読み込めませんでした：{0}</system:String>
+  <system:String x:Key="ControllerEnumerationFailed"
+    >SDLコントローラーの一覧取得に失敗しました：{0}</system:String>
+  <system:String x:Key="ControllerCannotRumble"
+    >選択したコントローラーは振動に対応していません。</system:String>
+  <system:String x:Key="ControllerHapticTestFailed"
+    >SDLハプティクステストに失敗しました：{0}</system:String>
   <system:String x:Key="ControllerRumbleTestFailed">SDL振動テストに失敗しました：{0}</system:String>
   <system:String x:Key="IroPatchFiles">IROJパッチ (*.irojp)</system:String>
   <system:String x:Key="AllFiles">すべてのファイル</system:String>
   <system:String x:Key="Ff8ExecutableFiles">FF8実行ファイル (*.exe)</system:String>
   <system:String x:Key="Automatic">自動</system:String>
   <system:String x:Key="ExplorerPackIro">IROJにパック</system:String>
-  <system:String x:Key="FailedToUpdateRegistrySettings">Windowsレジストリの設定を更新できませんでした。</system:String>
+  <system:String x:Key="FailedToUpdateRegistrySettings"
+    >Windowsレジストリの設定を更新できませんでした。</system:String>
   <system:String x:Key="AboutWindowTitle">{0} v{1} について</system:String>
-  <system:String x:Key="AboutWarranty">Junction VIIIは無保証で現状のまま提供されます。Discordで可能な限りサポートいたしますが、この点をご了承ください。</system:String>
-  <system:String x:Key="AboutFfnxAttribution">Junction VIIIの実現に貢献したプロジェクト:</system:String>
-  <system:String x:Key="InstallErrorQueued">{0}のインストール中にエラーが発生しました。Modはインストール待ちです。</system:String>
+  <system:String x:Key="AboutWarranty"
+    >Junction VIIIは無保証で現状のまま提供されます。Discordで可能な限りサポートいたしますが、この点をご了承ください。</system:String>
+  <system:String x:Key="AboutFfnxAttribution"
+    >Junction VIIIの実現に貢献したプロジェクト:</system:String>
+  <system:String x:Key="InstallErrorQueued"
+    >{0}のインストール中にエラーが発生しました。Modはインストール待ちです。</system:String>
   <system:String x:Key="FfnxConfigParseError">"{0}"の解析中にエラーが発生しました</system:String>
   <system:String x:Key="DownloadTimeHours">{0:0.0} 時間</system:String>
   <system:String x:Key="DownloadTimeMinutes">{0:0.0} 分</system:String>
   <system:String x:Key="DownloadTimeSeconds">{0:0.0} 秒</system:String>
-  <system:String x:Key="ImportDuplicateMod">同じIDのMod（{0} v{1}）がライブラリに既に存在します。</system:String>
-  <system:String x:Key="ImportCopyingIro">.irojファイルをライブラリにコピーしています</system:String>
-  <system:String x:Key="ImportCopyingFiles">フォルダーからファイルをコピーしています {0} / {1}</system:String>
+  <system:String x:Key="ImportDuplicateMod"
+    >同じIDのMod（{0} v{1}）がライブラリに既に存在します。</system:String>
+  <system:String x:Key="ImportCopyingIro"
+    >.irojファイルをライブラリにコピーしています</system:String>
+  <system:String x:Key="ImportCopyingFiles"
+    >フォルダーからファイルをコピーしています {0} / {1}</system:String>
   <system:String x:Key="ImportFinalizing">インポートを完了しています</system:String>
   <system:String x:Key="ImportComplete">インポートが完了しました</system:String>
   <system:String x:Key="ImportPatchMissing">パッチファイルが見つかりません: {0}</system:String>
-  <system:String x:Key="ImportReadingPatch">.irojpファイルからMod情報を取得しています</system:String>
-  <system:String x:Key="ImportPatchMissingXml">パッチを適用できませんでした: .irojpにmod.xmlがありません</system:String>
-  <system:String x:Key="ImportPatchXmlFailed">パッチからmod.xmlを読み込めませんでした</system:String>
-  <system:String x:Key="ImportPatchMissingId">パッチを適用できませんでした: mod.xmlにMod IDがありません</system:String>
-  <system:String x:Key="ImportPatchMissingVersion">パッチを適用できませんでした: mod.xmlにModのバージョンがありません</system:String>
-  <system:String x:Key="ImportPatchModNotInstalled">IDが{0}のModはインストールされていません</system:String>
+  <system:String x:Key="ImportReadingPatch"
+    >.irojpファイルからMod情報を取得しています</system:String>
+  <system:String x:Key="ImportPatchMissingXml"
+    >パッチを適用できませんでした: .irojpにmod.xmlがありません</system:String>
+  <system:String x:Key="ImportPatchXmlFailed"
+    >パッチからmod.xmlを読み込めませんでした</system:String>
+  <system:String x:Key="ImportPatchMissingId"
+    >パッチを適用できませんでした: mod.xmlにMod IDがありません</system:String>
+  <system:String x:Key="ImportPatchMissingVersion"
+    >パッチを適用できませんでした: mod.xmlにModのバージョンがありません</system:String>
+  <system:String x:Key="ImportPatchModNotInstalled"
+    >IDが{0}のModはインストールされていません</system:String>
   <system:String x:Key="ImportApplyingPatch">「{0}」にパッチを適用しています</system:String>
-  <system:String x:Key="ImportUpdatingDetails">「{0}」のキャッシュされた詳細を更新しています</system:String>
+  <system:String x:Key="ImportUpdatingDetails"
+    >「{0}」のキャッシュされた詳細を更新しています</system:String>
   <system:String x:Key="ImportReadingIroXml">.irojからmod.xmlデータを取得しています</system:String>
-  <system:String x:Key="ImportScanningIroFiles">.irojアーカイブ内のファイルをスキャンしています {0} / {1}</system:String>
-  <system:String x:Key="ImportReadingFolderXml">ファイルからmod.xmlデータを取得しています</system:String>
+  <system:String x:Key="ImportScanningIroFiles"
+    >.irojアーカイブ内のファイルをスキャンしています {0} / {1}</system:String>
+  <system:String x:Key="ImportReadingFolderXml"
+    >ファイルからmod.xmlデータを取得しています</system:String>
   <system:String x:Key="ImportParsingXml">mod.xmlの情報を解析しています</system:String>
-  <system:String x:Key="ImportPatchRemovedFiles">削除対象のファイルを{0}個取り除きました</system:String>
+  <system:String x:Key="ImportPatchRemovedFiles"
+    >削除対象のファイルを{0}個取り除きました</system:String>
   <system:String x:Key="ImportPatchProcessedFile">処理済み: {0}</system:String>
   <system:String x:Key="ImportPatchWroteDirectory">ディレクトリを書き込みました</system:String>
-  <system:String x:Key="AutoImportDuplicate">Mod {0}をインポートできませんでした: 同じIDのMod（{1} v{2}）がライブラリに既に存在します。</system:String>
+  <system:String x:Key="AutoImportDuplicate"
+    >Mod {0}をインポートできませんでした: 同じIDのMod（{1} v{2}）がライブラリに既に存在します。</system:String>
   <system:String x:Key="IroCreateWroteHeader">ヘッダーを書き込みました</system:String>
   <system:String x:Key="IroCreateWrittenFile">書き込み済み: {0}</system:String>
   <system:String x:Key="IroCreateComplete">完了: {0}ファイル、{1:0.0} MB、{2}秒</system:String>
@@ -1370,22 +1402,30 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
   <system:String x:Key="IroCreateAddingNew">新しい項目を追加しています</system:String>
   <system:String x:Key="IroCreateCheckingFile">{0}を確認しています</system:String>
   <system:String x:Key="IroErrorSignature">アーカイブの署名が一致しません。</system:String>
-  <system:String x:Key="IroErrorVersion">アーカイブのヘッダーバージョンが無効です: {0}。</system:String>
+  <system:String x:Key="IroErrorVersion"
+    >アーカイブのヘッダーバージョンが無効です: {0}。</system:String>
   <system:String x:Key="IroErrorEmpty">ファイルのないアーカイブは作成できません。</system:String>
-  <system:String x:Key="IroErrorEntryFlags">アーカイブ{0}の項目{1}に無効なフラグがあります。</system:String>
+  <system:String x:Key="IroErrorEntryFlags"
+    >アーカイブ{0}の項目{1}に無効なフラグがあります。</system:String>
   <system:String x:Key="IroErrorCompressionFlags">圧縮フラグが無効です: {0}。</system:String>
-  <system:String x:Key="SettingsFf8ExeMissing">FF8の実行ファイルが見つかりません: {0}</system:String>
-  <system:String x:Key="SettingsLaunchProgramMissing">起動するプログラムが見つかりません: {0}</system:String>
-  <system:String x:Key="SettingsExtraFolderMissing">追加フォルダーが見つかりません: {0}</system:String>
+  <system:String x:Key="SettingsFf8ExeMissing"
+    >FF8の実行ファイルが見つかりません: {0}</system:String>
+  <system:String x:Key="SettingsLaunchProgramMissing"
+    >起動するプログラムが見つかりません: {0}</system:String>
+  <system:String x:Key="SettingsExtraFolderMissing"
+    >追加フォルダーが見つかりません: {0}</system:String>
   <system:String x:Key="ProfileDetailsAppVersion">アプリのバージョン: {0}</system:String>
   <system:String x:Key="ProfileDetailsVersion">バージョン: {0}</system:String>
   <system:String x:Key="ProfileDetailsActive">有効: {0}</system:String>
   <system:String x:Key="ImportedModDescription">インポートされたMod</system:String>
   <system:String x:Key="DownloadPatchName">{0} {1} のパッチ {2}</system:String>
-  <system:String x:Key="InstallErrorWithDetails">{0} のダウンロードまたはインストール中にエラーが発生しました - {1}</system:String>
+  <system:String x:Key="InstallErrorWithDetails"
+    >{0} のダウンロードまたはインストール中にエラーが発生しました - {1}</system:String>
   <system:String x:Key="PatchModNotInstalled">{0} はインストールされていません</system:String>
-  <system:String x:Key="DownloadStartingUrl">URLからダウンロードを開始しています: {0}</system:String>
+  <system:String x:Key="DownloadStartingUrl"
+    >URLからダウンロードを開始しています: {0}</system:String>
   <system:String x:Key="DownloadFailedWithDetails">ダウンロードに失敗しました: {0}</system:String>
-  <system:String x:Key="DownloadFailedReportWithDetails">ダウンロードに失敗しました。TsunamodsのDiscordに報告してください: {0}</system:String>
+  <system:String x:Key="DownloadFailedReportWithDetails"
+    >ダウンロードに失敗しました。TsunamodsのDiscordに報告してください: {0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">該当なし</system:String>
 </ResourceDictionary>

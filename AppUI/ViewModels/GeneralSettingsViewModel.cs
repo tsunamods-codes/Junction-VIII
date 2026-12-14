@@ -1032,11 +1032,7 @@ namespace AppUI.ViewModels
             try
             {
                 // create registry keys for 'Pack IRO' for folders
-                RegistryHelper.SetValueIfChanged(
-                    PackContextMenuKey,
-                    "Icon",
-                    $"\"{Sys._J8Exe}\""
-                );
+                RegistryHelper.SetValueIfChanged(PackContextMenuKey, "Icon", $"\"{Sys._J8Exe}\"");
                 RegistryHelper.SetValueIfChanged(
                     $"{PackContextMenuKey}\\command",
                     "",
@@ -1044,11 +1040,7 @@ namespace AppUI.ViewModels
                 );
 
                 // create registry keys for 'Unpack IROJ' for files
-                RegistryHelper.SetValueIfChanged(
-                    UnpackContextMenuKey,
-                    "Icon",
-                    $"\"{Sys._J8Exe}\""
-                );
+                RegistryHelper.SetValueIfChanged(UnpackContextMenuKey, "Icon", $"\"{Sys._J8Exe}\"");
                 RegistryHelper.SetValueIfChanged(
                     $"{UnpackContextMenuKey}\\command",
                     "",

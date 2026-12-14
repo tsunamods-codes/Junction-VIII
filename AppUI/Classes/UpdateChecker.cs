@@ -313,7 +313,10 @@ namespace AppUI.Classes
             else
             {
                 MessageDialogWindow.Show(
-                    string.Format(ResourceHelper.Get(StringKey.UpdateDownloadFailed), "Junction VIII"),
+                    string.Format(
+                        ResourceHelper.Get(StringKey.UpdateDownloadFailed),
+                        "Junction VIII"
+                    ),
                     ResourceHelper.Get(StringKey.Error),
                     System.Windows.MessageBoxButton.OK,
                     System.Windows.MessageBoxImage.Error

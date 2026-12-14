@@ -192,7 +192,6 @@
 
   <system:String x:Key="OutputFolderLabel">Carpeta de salida:</system:String>
 
-
   <system:String x:Key="Extract">Extraer</system:String>
 
   <!--Configure Mod Window-->
@@ -251,7 +250,6 @@ Este código podría ser malicioso, acceder a tus datos o robarlos, dañar archi
 Activa este Mod solo si confías en su autor y comprendes los riesgos. Ejecutas este código bajo tu propia responsabilidad.
 
 ¿Aun así quieres activar este Mod?</system:String>
-
 
   <system:String x:Key="SubscriptionIsAlreadyAdded"
     >La suscripción a {0} ya se había añadido.</system:String>
@@ -536,10 +534,7 @@ Haz clic en 'Cancelar' para detener el proceso.</system:String>
   <system:String x:Key="EnterPathToFolderContainingIroFilesOrModFolders"
     >Introduce la ruta de una carpeta que contenga los archivos .iroj y/o las carpetas del Mod.</system:String>
 
-
-
   <system:String x:Key="Info">Info</system:String>
-
 
   <!--OpenProfileWindow Strings-->
   <system:String x:Key="LoadProfile">Cargar perfil</system:String>
@@ -635,7 +630,6 @@ Haz clic en 'Cancelar' para detener el proceso.</system:String>
   <system:String x:Key="UnpackingComplete">¡Descompresión completada!</system:String>
 
   <system:String x:Key="Add">Añadir</system:String>
-
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="FailedToReadRequiredSpecXmlFile"
@@ -1040,7 +1034,6 @@ Junction VIII puede arreglar esto automáticamente por tí. Simplemente introduc
   <system:String x:Key="NoDownloadSelected">No hay ninguna descarga seleccionada.</system:String>
   <system:String x:Key="SelectAModFirst">Primero selecciona un Mod.</system:String>
 
-
   <system:String x:Key="ModNotActiveOnlyActivatedModsCanBeConfigured"
     >El Mod no está activo. Solo se pueden configurar los Mods que están activos.</system:String>
 
@@ -1071,7 +1064,6 @@ Junction VIII puede arreglar esto automáticamente por tí. Simplemente introduc
   <system:String x:Key="OriginalIro">IRO original:</system:String>
   <system:String x:Key="SourceIro">IRO fuente:</system:String>
 
-
   <system:String x:Key="GeneralSettingsTitle">Opciones generales</system:String>
 
   <system:String x:Key="Greek">Griego</system:String>
@@ -1082,7 +1074,6 @@ Junction VIII puede arreglar esto automáticamente por tí. Simplemente introduc
     >Mod {0}, opción {1} - no se ha podido encontrar una opción compatible. Todos los siguientes Mods limitan cómo se puede configurar:\n\n{2}</system:String>
   <system:String x:Key="ModChangedSettingTo">Mod {0} - cambiada la opción {1} a {2}</system:String>
 
-
   <system:String x:Key="SaveAsIroTitle">Guardar como .iroj</system:String>
   <system:String x:Key="SaveAsIropTitle">Guardar como .irojp</system:String>
 
@@ -1090,7 +1081,6 @@ Junction VIII puede arreglar esto automáticamente por tí. Simplemente introduc
     >Selecciona la carpeta que contenga todos los archivos del Mod que quieras empaquetar en un archivo IRO.</system:String>
   <system:String x:Key="SelectFolderToOutputUnpackedFiles"
     >Selecciona una carpeta donde quieres desempaquetar los archivos.</system:String>
-
 
   <system:String x:Key="GameLauncherSettings">Opciones del Lanzador del juego</system:String>
 
@@ -1210,8 +1200,6 @@ Junction VIII puede arreglar esto automáticamente por tí. Simplemente introduc
 
   <system:String x:Key="ModManagerForFinalFantasy7"
     >Gestor de Mods para Final Fantasy 8 ( Lo mantiene: Tsunamods Team )</system:String>
-
-
 
   <system:String x:Key="Miscellaneous">Misceláneo</system:String>
   <system:String x:Key="Animations">Animaciones</system:String>
@@ -1346,41 +1334,64 @@ Junction VIII puede arreglar esto automáticamente por tí. Simplemente introduc
   <system:String x:Key="App4GBPatchApplied">4GB patch applied successfully.</system:String>
 
   <system:String x:Key="OpenSaveGamePath">Open Save Directory...</system:String>
-  <system:String x:Key="AutoSwitchWindowsDefault">Cambio automático (predeterminado de Windows)</system:String>
+  <system:String x:Key="AutoSwitchWindowsDefault"
+    >Cambio automático (predeterminado de Windows)</system:String>
   <system:String x:Key="DefaultMidiDevice">Dispositivo MIDI predeterminado</system:String>
   <system:String x:Key="MidiDeviceNameFormat">{0}: {1}</system:String>
   <system:String x:Key="VolumeDisplayFormat">{0}: {1}</system:String>
   <system:String x:Key="ChannelManagement">Gestión de canales</system:String>
   <system:String x:Key="CheckForUpdatesButton">Buscar actualizaciones</system:String>
   <system:String x:Key="ControlsSaved">Controles guardados</system:String>
-  <system:String x:Key="ControlsUpdated">Los controles del juego se han actualizado correctamente</system:String>
+  <system:String x:Key="ControlsUpdated"
+    >Los controles del juego se han actualizado correctamente</system:String>
   <system:String x:Key="PrimaryDisplay">Pantalla principal</system:String>
-  <system:String x:Key="ModUnavailableForGameLanguage">No disponible para el idioma del juego seleccionado.</system:String>
+  <system:String x:Key="ModUnavailableForGameLanguage"
+    >No disponible para el idioma del juego seleccionado.</system:String>
   <system:String x:Key="UpdateNoUpdateFound">No se encontró ninguna actualización</system:String>
   <system:String x:Key="UpdateFound">¡Actualización encontrada!</system:String>
   <system:String x:Key="UpdateVersionCurrent">¡La versión de {0} está actualizada!</system:String>
-  <system:String x:Key="UpdateDowngradeConfirm">La versión instalada de {0} es más reciente que la ofrecida por el canal seleccionado.\n\nVersión instalada: {1}\nVersión ofrecida: {2}\n\n¿Deseas instalar la versión anterior?</system:String>
-  <system:String x:Key="UpdateCheckFailed">Se produjo un error al buscar actualizaciones de {0}. Inténtalo de nuevo más tarde.</system:String>
-  <system:String x:Key="FFNxUpdateConfirm">¡Se encontró una nueva versión del controlador FFNx!\n\nVersión instalada: {0}\nNueva versión: {1}\n\n¿Deseas actualizar?</system:String>
+  <system:String x:Key="UpdateDowngradeConfirm"
+    >La versión instalada de {0} es más reciente que la ofrecida por el canal seleccionado.\n\nVersión instalada: {1}\nVersión ofrecida: {2}\n\n¿Deseas instalar la versión anterior?</system:String>
+  <system:String x:Key="UpdateCheckFailed"
+    >Se produjo un error al buscar actualizaciones de {0}. Inténtalo de nuevo más tarde.</system:String>
+  <system:String x:Key="FFNxUpdateConfirm"
+    >¡Se encontró una nueva versión del controlador FFNx!\n\nVersión instalada: {0}\nNueva versión: {1}\n\n¿Deseas actualizar?</system:String>
   <system:String x:Key="UpdateSuccess">Correcto</system:String>
-  <system:String x:Key="UpdateDownloadingFrom">Descargando actualización de {0}: {1}...</system:String>
-  <system:String x:Key="UpdateDownloadFailed">Se produjo un error al descargar la actualización de {0}. Inténtalo de nuevo más tarde.</system:String>
-  <system:String x:Key="UpdateInstallFailed">Se produjo un error al instalar la actualización de {0}. Inténtalo de nuevo más tarde.</system:String>
-  <system:String x:Key="UpdateInstalled">{0} se ha actualizado a la versión {1}.\n\n¡Disfrútalo!</system:String>
-  <system:String x:Key="UpdateInstalledStatus">{0} se ha actualizado a la versión {1}</system:String>
-  <system:String x:Key="UpdateExtractedStatus">Se ha extraído la versión {1} de {0}. Todo listo para iniciar la actualización.</system:String>
-  <system:String x:Key="AppUpdateDownloaded">La versión {0} se ha descargado correctamente.\n\nAhora comenzará la actualización. Junction VIII se reiniciará automáticamente al finalizar.\n\n¡Disfrútalo!</system:String>
-  <system:String x:Key="AppUpdateRunFailed">Se produjo un error al actualizar Junction VIII. Consulta el registro de errores para más detalles.</system:String>
-  <system:String x:Key="UpdateParseFailedStatus">No se pudo analizar el JSON de la versión de {0} en {1}</system:String>
-  <system:String x:Key="UpdateFetchFailedStatus">No se pudieron obtener las actualizaciones de {0} en {1}</system:String>
-  <system:String x:Key="UpdateDownloadFailedStatus">No se pudo descargar la actualización de {0}: {1}</system:String>
-  <system:String x:Key="UpdateInstallFailedStatus">No se pudo instalar la actualización de {0}: {1}</system:String>
-  <system:String x:Key="FFNxFetchingLatest">Obteniendo la última versión de FFNx mediante el canal {0}...</system:String>
-  <system:String x:Key="FFNxCheckingChannel">Buscando actualizaciones de FFNx mediante el canal {0}...</system:String>
+  <system:String x:Key="UpdateDownloadingFrom"
+    >Descargando actualización de {0}: {1}...</system:String>
+  <system:String x:Key="UpdateDownloadFailed"
+    >Se produjo un error al descargar la actualización de {0}. Inténtalo de nuevo más tarde.</system:String>
+  <system:String x:Key="UpdateInstallFailed"
+    >Se produjo un error al instalar la actualización de {0}. Inténtalo de nuevo más tarde.</system:String>
+  <system:String x:Key="UpdateInstalled"
+    >{0} se ha actualizado a la versión {1}.\n\n¡Disfrútalo!</system:String>
+  <system:String x:Key="UpdateInstalledStatus"
+    >{0} se ha actualizado a la versión {1}</system:String>
+  <system:String x:Key="UpdateExtractedStatus"
+    >Se ha extraído la versión {1} de {0}. Todo listo para iniciar la actualización.</system:String>
+  <system:String x:Key="AppUpdateDownloaded"
+    >La versión {0} se ha descargado correctamente.\n\nAhora comenzará la actualización. Junction VIII se reiniciará automáticamente al finalizar.\n\n¡Disfrútalo!</system:String>
+  <system:String x:Key="AppUpdateRunFailed"
+    >Se produjo un error al actualizar Junction VIII. Consulta el registro de errores para más detalles.</system:String>
+  <system:String x:Key="UpdateParseFailedStatus"
+    >No se pudo analizar el JSON de la versión de {0} en {1}</system:String>
+  <system:String x:Key="UpdateFetchFailedStatus"
+    >No se pudieron obtener las actualizaciones de {0} en {1}</system:String>
+  <system:String x:Key="UpdateDownloadFailedStatus"
+    >No se pudo descargar la actualización de {0}: {1}</system:String>
+  <system:String x:Key="UpdateInstallFailedStatus"
+    >No se pudo instalar la actualización de {0}: {1}</system:String>
+  <system:String x:Key="FFNxFetchingLatest"
+    >Obteniendo la última versión de FFNx mediante el canal {0}...</system:String>
+  <system:String x:Key="FFNxCheckingChannel"
+    >Buscando actualizaciones de FFNx mediante el canal {0}...</system:String>
   <system:String x:Key="ReShadeMoreInformation">Consulta {0} para más información.</system:String>
-  <system:String x:Key="LibraryLocationChanged">Ubicación de la biblioteca modificada</system:String>
-  <system:String x:Key="FFNxDownloadingTo">Descargando y extrayendo la última versión de FFNx del canal {0} en {1}...</system:String>
-  <system:String x:Key="FFNxInstallFailedSeeLog">Se produjo un error al instalar FFNx. Consulta los registros.</system:String>
+  <system:String x:Key="LibraryLocationChanged"
+    >Ubicación de la biblioteca modificada</system:String>
+  <system:String x:Key="FFNxDownloadingTo"
+    >Descargando y extrayendo la última versión de FFNx del canal {0} en {1}...</system:String>
+  <system:String x:Key="FFNxInstallFailedSeeLog"
+    >Se produjo un error al instalar FFNx. Consulta los registros.</system:String>
   <system:String x:Key="SelectFileDialogTitle">Seleccionar archivo</system:String>
   <system:String x:Key="SaveNewFileDialogTitle">Guardar archivo nuevo</system:String>
   <system:String x:Key="DoNotAskAgain">No volver a preguntar</system:String>
@@ -1404,84 +1415,125 @@ Junction VIII puede arreglar esto automáticamente por tí. Simplemente introduc
   <system:String x:Key="FailedToApplyTheme">No se pudo aplicar el tema</system:String>
   <system:String x:Key="ThemeXmlFiles">XML de tema (*.xml)</system:String>
   <system:String x:Key="ModImportSucceeded">¡{0} se ha importado correctamente!</system:String>
-  <system:String x:Key="ModPatchSucceeded">¡El parche {0} se ha aplicado correctamente!</system:String>
-  <system:String x:Key="ModBatchImportSucceeded">¡Mods importados correctamente: {0}!</system:String>
+  <system:String x:Key="ModPatchSucceeded"
+    >¡El parche {0} se ha aplicado correctamente!</system:String>
+  <system:String x:Key="ModBatchImportSucceeded"
+    >¡Mods importados correctamente: {0}!</system:String>
   <system:String x:Key="ModBatchImportError">No se han podido importar los mods: {0}</system:String>
   <system:String x:Key="PatchApplying">Aplicando el archivo de parche {0}</system:String>
   <system:String x:Key="PatchApplied">Parche {0} aplicado</system:String>
-  <system:String x:Key="PatchFailedCheckLog">No se ha podido aplicar el parche {0}. Consulta el registro de la aplicación para más detalles.</system:String>
-  <system:String x:Key="PatchFailedWithError">No se ha podido aplicar el parche {0}: {1}</system:String>
+  <system:String x:Key="PatchFailedCheckLog"
+    >No se ha podido aplicar el parche {0}. Consulta el registro de la aplicación para más detalles.</system:String>
+  <system:String x:Key="PatchFailedWithError"
+    >No se ha podido aplicar el parche {0}: {1}</system:String>
   <system:String x:Key="MegaLoginFailed">No se ha podido iniciar sesión en MEGA: {0}</system:String>
-  <system:String x:Key="MegaNodeNotFound">No se ha encontrado un nodo de MEGA para {0}</system:String>
-  <system:String x:Key="ControllerJoystickSetupFailed">Error al configurar el joystick de SDL: {0}</system:String>
-  <system:String x:Key="ControllerGamepadInitFailed">Error al inicializar el mando de SDL: {0}</system:String>
-  <system:String x:Key="ControllerGamePathRequired">Configura la ruta del ejecutable de FF8 antes de asignar los controles del mando.</system:String>
-  <system:String x:Key="ControllerGamePathDirectoryRequired">La ruta del ejecutable de FF8 debe incluir la carpeta del juego.</system:String>
-  <system:String x:Key="ControllerMappingsLoadFailed">No se han podido cargar las asignaciones del mando de SDL: {0}</system:String>
-  <system:String x:Key="ControllerEnumerationFailed">Error al enumerar los mandos de SDL: {0}</system:String>
-  <system:String x:Key="ControllerCannotRumble">El mando seleccionado no puede vibrar.</system:String>
-  <system:String x:Key="ControllerHapticTestFailed">Error en la prueba háptica de SDL: {0}</system:String>
-  <system:String x:Key="ControllerRumbleTestFailed">Error en la prueba de vibración de SDL: {0}</system:String>
+  <system:String x:Key="MegaNodeNotFound"
+    >No se ha encontrado un nodo de MEGA para {0}</system:String>
+  <system:String x:Key="ControllerJoystickSetupFailed"
+    >Error al configurar el joystick de SDL: {0}</system:String>
+  <system:String x:Key="ControllerGamepadInitFailed"
+    >Error al inicializar el mando de SDL: {0}</system:String>
+  <system:String x:Key="ControllerGamePathRequired"
+    >Configura la ruta del ejecutable de FF8 antes de asignar los controles del mando.</system:String>
+  <system:String x:Key="ControllerGamePathDirectoryRequired"
+    >La ruta del ejecutable de FF8 debe incluir la carpeta del juego.</system:String>
+  <system:String x:Key="ControllerMappingsLoadFailed"
+    >No se han podido cargar las asignaciones del mando de SDL: {0}</system:String>
+  <system:String x:Key="ControllerEnumerationFailed"
+    >Error al enumerar los mandos de SDL: {0}</system:String>
+  <system:String x:Key="ControllerCannotRumble"
+    >El mando seleccionado no puede vibrar.</system:String>
+  <system:String x:Key="ControllerHapticTestFailed"
+    >Error en la prueba háptica de SDL: {0}</system:String>
+  <system:String x:Key="ControllerRumbleTestFailed"
+    >Error en la prueba de vibración de SDL: {0}</system:String>
   <system:String x:Key="IroPatchFiles">Parches IROJ (*.irojp)</system:String>
   <system:String x:Key="AllFiles">Todos los archivos</system:String>
   <system:String x:Key="Ff8ExecutableFiles">Ejecutable de FF8 (*.exe)</system:String>
   <system:String x:Key="Automatic">Automático</system:String>
   <system:String x:Key="ExplorerPackIro">Comprimir en IROJ</system:String>
-  <system:String x:Key="FailedToUpdateRegistrySettings">No se han podido actualizar los ajustes del registro de Windows.</system:String>
+  <system:String x:Key="FailedToUpdateRegistrySettings"
+    >No se han podido actualizar los ajustes del registro de Windows.</system:String>
 
   <system:String x:Key="AboutWindowTitle">Acerca de {0} v{1}</system:String>
-  <system:String x:Key="AboutWarranty">Junction VIII se proporciona tal cual, sin garantía. Aunque haremos todo lo posible por ofrecer ayuda a través de Discord, tenlo en cuenta.</system:String>
+  <system:String x:Key="AboutWarranty"
+    >Junction VIII se proporciona tal cual, sin garantía. Aunque haremos todo lo posible por ofrecer ayuda a través de Discord, tenlo en cuenta.</system:String>
   <system:String x:Key="AboutFfnxAttribution">Junction VIII es posible gracias a</system:String>
-  <system:String x:Key="InstallErrorQueued">Error al instalar {0}: el mod está en la cola de instalación.</system:String>
-  <system:String x:Key="FfnxConfigParseError">Se ha producido un error al analizar "{0}"</system:String>
+  <system:String x:Key="InstallErrorQueued"
+    >Error al instalar {0}: el mod está en la cola de instalación.</system:String>
+  <system:String x:Key="FfnxConfigParseError"
+    >Se ha producido un error al analizar "{0}"</system:String>
   <system:String x:Key="DownloadTimeHours">{0:0.0} h</system:String>
   <system:String x:Key="DownloadTimeMinutes">{0:0.0} min</system:String>
   <system:String x:Key="DownloadTimeSeconds">{0:0.0} s</system:String>
-  <system:String x:Key="ImportDuplicateMod">Ya existe un mod ({0} v{1}) con el mismo ID en la biblioteca.</system:String>
+  <system:String x:Key="ImportDuplicateMod"
+    >Ya existe un mod ({0} v{1}) con el mismo ID en la biblioteca.</system:String>
   <system:String x:Key="ImportCopyingIro">Copiando archivo .iroj a la biblioteca</system:String>
-  <system:String x:Key="ImportCopyingFiles">Copiando archivos de la carpeta {0} / {1}</system:String>
+  <system:String x:Key="ImportCopyingFiles"
+    >Copiando archivos de la carpeta {0} / {1}</system:String>
   <system:String x:Key="ImportFinalizing">Finalizando importación</system:String>
   <system:String x:Key="ImportComplete">Importación completada</system:String>
-  <system:String x:Key="ImportPatchMissing">No existe ningún archivo de parche en {0}</system:String>
-  <system:String x:Key="ImportReadingPatch">Obteniendo información del mod del archivo .irojp</system:String>
-  <system:String x:Key="ImportPatchMissingXml">No se ha podido aplicar el parche: falta mod.xml en el archivo .irojp</system:String>
-  <system:String x:Key="ImportPatchXmlFailed">No se ha podido cargar mod.xml del parche</system:String>
-  <system:String x:Key="ImportPatchMissingId">No se ha podido aplicar el parche: falta el ID del mod en mod.xml</system:String>
-  <system:String x:Key="ImportPatchMissingVersion">No se ha podido aplicar el parche: falta la versión del mod en mod.xml</system:String>
-  <system:String x:Key="ImportPatchModNotInstalled">No hay ningún mod instalado con el ID {0}</system:String>
+  <system:String x:Key="ImportPatchMissing"
+    >No existe ningún archivo de parche en {0}</system:String>
+  <system:String x:Key="ImportReadingPatch"
+    >Obteniendo información del mod del archivo .irojp</system:String>
+  <system:String x:Key="ImportPatchMissingXml"
+    >No se ha podido aplicar el parche: falta mod.xml en el archivo .irojp</system:String>
+  <system:String x:Key="ImportPatchXmlFailed"
+    >No se ha podido cargar mod.xml del parche</system:String>
+  <system:String x:Key="ImportPatchMissingId"
+    >No se ha podido aplicar el parche: falta el ID del mod en mod.xml</system:String>
+  <system:String x:Key="ImportPatchMissingVersion"
+    >No se ha podido aplicar el parche: falta la versión del mod en mod.xml</system:String>
+  <system:String x:Key="ImportPatchModNotInstalled"
+    >No hay ningún mod instalado con el ID {0}</system:String>
   <system:String x:Key="ImportApplyingPatch">Aplicando parche a '{0}'</system:String>
-  <system:String x:Key="ImportUpdatingDetails">Actualizando detalles en caché de '{0}'</system:String>
-  <system:String x:Key="ImportReadingIroXml">Obteniendo datos de mod.xml del archivo .iroj</system:String>
-  <system:String x:Key="ImportScanningIroFiles">Examinando archivos del .iroj {0} / {1}</system:String>
+  <system:String x:Key="ImportUpdatingDetails"
+    >Actualizando detalles en caché de '{0}'</system:String>
+  <system:String x:Key="ImportReadingIroXml"
+    >Obteniendo datos de mod.xml del archivo .iroj</system:String>
+  <system:String x:Key="ImportScanningIroFiles"
+    >Examinando archivos del .iroj {0} / {1}</system:String>
   <system:String x:Key="ImportReadingFolderXml">Obteniendo datos del archivo mod.xml</system:String>
   <system:String x:Key="ImportParsingXml">Analizando información de mod.xml</system:String>
-  <system:String x:Key="ImportPatchRemovedFiles">Se han eliminado {0} archivos borrados</system:String>
+  <system:String x:Key="ImportPatchRemovedFiles"
+    >Se han eliminado {0} archivos borrados</system:String>
   <system:String x:Key="ImportPatchProcessedFile">Procesado: {0}</system:String>
   <system:String x:Key="ImportPatchWroteDirectory">Directorio guardado</system:String>
-  <system:String x:Key="AutoImportDuplicate">No se ha podido importar el mod {0}: ya existe un mod ({1} v{2}) con el mismo ID en la biblioteca.</system:String>
+  <system:String x:Key="AutoImportDuplicate"
+    >No se ha podido importar el mod {0}: ya existe un mod ({1} v{2}) con el mismo ID en la biblioteca.</system:String>
   <system:String x:Key="IroCreateWroteHeader">Cabecera escrita</system:String>
   <system:String x:Key="IroCreateWrittenFile">Escrito: {0}</system:String>
-  <system:String x:Key="IroCreateComplete">Completado: {0} archivos, {1:0.0} MB en {2} segundos</system:String>
+  <system:String x:Key="IroCreateComplete"
+    >Completado: {0} archivos, {1:0.0} MB en {2} segundos</system:String>
   <system:String x:Key="IroCreateAddingDeleted">Añadiendo entradas eliminadas</system:String>
   <system:String x:Key="IroCreateAddingNew">Añadiendo nuevas entradas</system:String>
   <system:String x:Key="IroCreateCheckingFile">Comprobando {0}</system:String>
   <system:String x:Key="IroErrorSignature">La firma del archivo no coincide.</system:String>
-  <system:String x:Key="IroErrorVersion">Versión de cabecera del archivo no válida: {0}.</system:String>
+  <system:String x:Key="IroErrorVersion"
+    >Versión de cabecera del archivo no válida: {0}.</system:String>
   <system:String x:Key="IroErrorEmpty">No se puede crear un archivo sin ficheros.</system:String>
-  <system:String x:Key="IroErrorEntryFlags">La entrada {1} del archivo {0} tiene indicadores no válidos.</system:String>
-  <system:String x:Key="IroErrorCompressionFlags">Indicadores de compresión no válidos: {0}.</system:String>
-  <system:String x:Key="SettingsFf8ExeMissing">No se ha encontrado el ejecutable de FF8: {0}</system:String>
-  <system:String x:Key="SettingsLaunchProgramMissing">No se ha encontrado el programa que se debe ejecutar: {0}</system:String>
-  <system:String x:Key="SettingsExtraFolderMissing">No se ha encontrado la carpeta adicional: {0}</system:String>
+  <system:String x:Key="IroErrorEntryFlags"
+    >La entrada {1} del archivo {0} tiene indicadores no válidos.</system:String>
+  <system:String x:Key="IroErrorCompressionFlags"
+    >Indicadores de compresión no válidos: {0}.</system:String>
+  <system:String x:Key="SettingsFf8ExeMissing"
+    >No se ha encontrado el ejecutable de FF8: {0}</system:String>
+  <system:String x:Key="SettingsLaunchProgramMissing"
+    >No se ha encontrado el programa que se debe ejecutar: {0}</system:String>
+  <system:String x:Key="SettingsExtraFolderMissing"
+    >No se ha encontrado la carpeta adicional: {0}</system:String>
   <system:String x:Key="ProfileDetailsAppVersion">Versión de la aplicación: {0}</system:String>
   <system:String x:Key="ProfileDetailsVersion">Versión: {0}</system:String>
   <system:String x:Key="ProfileDetailsActive">Activo: {0}</system:String>
   <system:String x:Key="ImportedModDescription">Mod importado</system:String>
   <system:String x:Key="DownloadPatchName">{0} parche de {1} {2}</system:String>
-  <system:String x:Key="InstallErrorWithDetails">Error al descargar/instalar {0} - {1}</system:String>
+  <system:String x:Key="InstallErrorWithDetails"
+    >Error al descargar/instalar {0} - {1}</system:String>
   <system:String x:Key="PatchModNotInstalled">{0} no está instalado</system:String>
   <system:String x:Key="DownloadStartingUrl">Iniciando descarga desde la URL: {0}</system:String>
   <system:String x:Key="DownloadFailedWithDetails">Error al descargar: {0}</system:String>
-  <system:String x:Key="DownloadFailedReportWithDetails">Error al descargar. Informa del problema en el Discord de Tsunamods: {0}</system:String>
+  <system:String x:Key="DownloadFailedReportWithDetails"
+    >Error al descargar. Informa del problema en el Discord de Tsunamods: {0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">N/D</system:String>
 </ResourceDictionary>

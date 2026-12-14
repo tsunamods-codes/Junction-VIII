@@ -215,7 +215,8 @@
       <Button
         x:Name="btnOkKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding OkKeyboardText}" d:Content="Enter"
+        Content="{Binding OkKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnOkKeyboard_Click"
         Grid.Row="1"
@@ -224,7 +225,8 @@
       <Button
         x:Name="btnOkController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding OkControllerText}" d:Content="Button #1"
+        Content="{Binding OkControllerText}"
+        d:Content="Button #1"
         Tag="{Binding OkIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnOkController_Click"
@@ -240,7 +242,8 @@
       <Button
         x:Name="btnCancelKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding CancelKeyboardText}" d:Content="Enter"
+        Content="{Binding CancelKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnCancelKeyboard_Click"
         Grid.Row="2"
@@ -249,7 +252,8 @@
       <Button
         x:Name="btnCancelController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding CancelControllerText}" d:Content="Button #1"
+        Content="{Binding CancelControllerText}"
+        d:Content="Button #1"
         Tag="{Binding CancelIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnCancelController_Click"
@@ -264,7 +268,8 @@
       />
       <Button
         x:Name="btnMenuKeyboard"
-        Content="{Binding MenuKeyboardText}" d:Content="Enter"
+        Content="{Binding MenuKeyboardText}"
+        d:Content="Enter"
         Style="{StaticResource captureKeyButton}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnMenuKeyboard_Click"
@@ -274,7 +279,8 @@
       <Button
         x:Name="btnMenuController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding MenuControllerText}" d:Content="Button #1"
+        Content="{Binding MenuControllerText}"
+        d:Content="Button #1"
         Tag="{Binding MenuIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnMenuController_Click"
@@ -291,7 +297,8 @@
       <Button
         x:Name="btnSwitchKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding SwitchKeyboardText}" d:Content="Enter"
+        Content="{Binding SwitchKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnSwitchKeyboard_Click"
         Grid.Row="4"
@@ -300,7 +307,8 @@
       <Button
         x:Name="btnSwitchController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding SwitchControllerText}" d:Content="Button #1"
+        Content="{Binding SwitchControllerText}"
+        d:Content="Button #1"
         Tag="{Binding SwitchIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnSwitchController_Click"
@@ -316,7 +324,8 @@
       <Button
         x:Name="btnPageUpKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding PageUpKeyboardText}" d:Content="Enter"
+        Content="{Binding PageUpKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnPageUpKeyboard_Click"
         Grid.Row="5"
@@ -325,7 +334,8 @@
       <Button
         x:Name="btnPageUpController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding PageUpControllerText}" d:Content="Button #1"
+        Content="{Binding PageUpControllerText}"
+        d:Content="Button #1"
         Tag="{Binding PageUpIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnPageUpController_Click"
@@ -341,7 +351,8 @@
       <Button
         x:Name="btnPageDownKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding PageDownKeyboardText}" d:Content="Enter"
+        Content="{Binding PageDownKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnPageDownKeyboard_Click"
         Grid.Row="6"
@@ -350,7 +361,8 @@
       <Button
         x:Name="btnPageDownController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding PageDownControllerText}" d:Content="Button #1"
+        Content="{Binding PageDownControllerText}"
+        d:Content="Button #1"
         Tag="{Binding PageDownIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnPageDownController_Click"
@@ -366,7 +378,8 @@
       <Button
         x:Name="btnCameraKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding CameraKeyboardText}" d:Content="Enter"
+        Content="{Binding CameraKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnCameraKeyboard_Click"
         Grid.Row="7"
@@ -375,7 +388,8 @@
       <Button
         x:Name="btnCameraController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding CameraControllerText}" d:Content="Button #1"
+        Content="{Binding CameraControllerText}"
+        d:Content="Button #1"
         Tag="{Binding CameraIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnCameraController_Click"
@@ -391,7 +405,8 @@
       <Button
         x:Name="btnTargetKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding TargetKeyboardText}" d:Content="Enter"
+        Content="{Binding TargetKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnTargetKeyboard_Click"
         Grid.Row="8"
@@ -400,7 +415,8 @@
       <Button
         x:Name="btnTargetController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding TargetControllerText}" d:Content="Button #1"
+        Content="{Binding TargetControllerText}"
+        d:Content="Button #1"
         Tag="{Binding TargetIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnTargetController_Click"
@@ -416,7 +432,8 @@
       <Button
         x:Name="btnAssistKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding AssistKeyboardText}" d:Content="Enter"
+        Content="{Binding AssistKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnAssistKeyboard_Click"
         Grid.Row="9"
@@ -425,7 +442,8 @@
       <Button
         x:Name="btnAssistController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding AssistControllerText}" d:Content="Button #1"
+        Content="{Binding AssistControllerText}"
+        d:Content="Button #1"
         Tag="{Binding AssistIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnAssistController_Click"
@@ -441,7 +459,8 @@
       <Button
         x:Name="btnStartKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding StartKeyboardText}" d:Content="Enter"
+        Content="{Binding StartKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnStartKeyboard_Click"
         Grid.Row="10"
@@ -450,7 +469,8 @@
       <Button
         x:Name="btnStartController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding StartControllerText}" d:Content="Button #1"
+        Content="{Binding StartControllerText}"
+        d:Content="Button #1"
         Tag="{Binding StartIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnStartController_Click"
@@ -466,7 +486,8 @@
       <Button
         x:Name="btnUpKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding UpKeyboardText}" d:Content="Enter"
+        Content="{Binding UpKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnUpKeyboard_Click"
         Grid.Row="11"
@@ -475,7 +496,8 @@
       <Button
         x:Name="btnUpController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding UpControllerText}" d:Content="Button #1"
+        Content="{Binding UpControllerText}"
+        d:Content="Button #1"
         Tag="{Binding UpIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnUpController_Click"
@@ -491,7 +513,8 @@
       <Button
         x:Name="btnDownKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding DownKeyboardText}" d:Content="Enter"
+        Content="{Binding DownKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnDownKeyboard_Click"
         Grid.Row="12"
@@ -500,7 +523,8 @@
       <Button
         x:Name="btnDownController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding DownControllerText}" d:Content="Button #1"
+        Content="{Binding DownControllerText}"
+        d:Content="Button #1"
         Tag="{Binding DownIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnDownController_Click"
@@ -516,7 +540,8 @@
       <Button
         x:Name="btnLeftKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding LeftKeyboardText}" d:Content="Enter"
+        Content="{Binding LeftKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnLeftKeyboard_Click"
         Grid.Row="13"
@@ -525,7 +550,8 @@
       <Button
         x:Name="btnLeftController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding LeftControllerText}" d:Content="Button #1"
+        Content="{Binding LeftControllerText}"
+        d:Content="Button #1"
         Tag="{Binding LeftIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnLeftController_Click"
@@ -541,7 +567,8 @@
       <Button
         x:Name="btnRightKeyboard"
         Style="{StaticResource captureKeyButton}"
-        Content="{Binding RightKeyboardText}" d:Content="Enter"
+        Content="{Binding RightKeyboardText}"
+        d:Content="Enter"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnRightKeyboard_Click"
         Grid.Row="14"
@@ -550,7 +577,8 @@
       <Button
         x:Name="btnRightController"
         Style="{StaticResource captureControllerButton}"
-        Content="{Binding RightControllerText}" d:Content="Button #1"
+        Content="{Binding RightControllerText}"
+        d:Content="Button #1"
         Tag="{Binding RightIcon}"
         IsEnabled="{Binding IsNotCapturing}"
         Click="btnRightController_Click"

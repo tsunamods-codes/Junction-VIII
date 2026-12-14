@@ -8,12 +8,20 @@ namespace AppUI.Classes
 {
     public static class ResourceHelper
     {
-        public static string ModDescription(Iros.Workshop.Mod mod, bool includeLegacyDefault = false)
+        public static string ModDescription(
+            Iros.Workshop.Mod mod,
+            bool includeLegacyDefault = false
+        )
         {
-            return mod.IsDefaultDescription
+            return
+                mod.IsDefaultDescription
                 || (
                     includeLegacyDefault
-                    && string.Equals(mod.Description, ModImporter.DefaultDescription, StringComparison.Ordinal)
+                    && string.Equals(
+                        mod.Description,
+                        ModImporter.DefaultDescription,
+                        StringComparison.Ordinal
+                    )
                 )
                 ? Get(StringKey.ImportedModDescription)
                 : mod.Description;
@@ -27,8 +35,7 @@ namespace AppUI.Classes
             if (item.ItemNameTranslationArguments != null)
                 return string.Format(
                     Get(item.ItemNameTranslationKey.Value),
-                    item.ItemNameTranslationArguments
-                        .Select(argument =>
+                    item.ItemNameTranslationArguments.Select(argument =>
                             argument is StringKey key ? Get(key) : argument
                         )
                         .ToArray()
