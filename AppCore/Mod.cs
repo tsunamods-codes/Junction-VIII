@@ -38,7 +38,20 @@ namespace Iros.Workshop
         public decimal MetaVersion { get; set; }
 
         public string Name { get; set; }
-        public string Description { get; set; }
+
+        private string _description;
+        public string Description
+        {
+            get => _description;
+            set
+            {
+                _description = value;
+                IsDefaultDescription = false;
+            }
+        }
+
+        [System.ComponentModel.DefaultValue(false)]
+        public bool IsDefaultDescription { get; set; }
 
         public string Category { get; set; }
 
@@ -130,6 +143,7 @@ namespace Iros.Workshop
             return (
                 this.Name != other.Name
                 || this.Description != other.Description
+                || this.IsDefaultDescription != other.IsDefaultDescription
                 || this.Category != other.Category
                 || this.Author != other.Author
                 || this.Link != other.Link
@@ -143,6 +157,7 @@ namespace Iros.Workshop
             {
                 Author = modToCopy.Author,
                 Description = modToCopy.Description,
+                IsDefaultDescription = modToCopy.IsDefaultDescription,
                 Category = modToCopy.Category,
                 ID = modToCopy.ID,
                 Link = modToCopy.Link,

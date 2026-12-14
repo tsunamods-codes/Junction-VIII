@@ -69,6 +69,8 @@ namespace Iros.Workshop.ConfigSettings
                     new WMessage()
                     {
                         Text = $"Something went wrong while parsing \"{_pathToFFNxToml}\"",
+                        TextTranslationKey = StringKey.FfnxConfigParseError,
+                        TextTranslationArguments = new object[] { _pathToFFNxToml },
                         LoggedException = _lastException,
                         LogLevel = WMessageLogLevel.Error,
                     }
