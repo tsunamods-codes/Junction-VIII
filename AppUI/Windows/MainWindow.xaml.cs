@@ -275,11 +275,6 @@ namespace AppUI
             ViewModel.IsPlayToggleButtonEnabled = true;
         }
 
-        private void btnHelpOpen_Click(object sender, RoutedEventArgs e)
-        {
-            ViewModel.LaunchHelpPage();
-        }
-
         private void btnOpenModLink_Click(object sender, RoutedEventArgs e)
         {
             ViewModel.OpenPreviewModLink();
@@ -487,11 +482,6 @@ namespace AppUI
         private void menuItemLaunchSettings_Click(object sender, RoutedEventArgs e)
         {
             ViewModel.ShowGameLaunchSettingsWindow();
-        }
-
-        private void menuItemCatalogCreation_Click(object sender, RoutedEventArgs e)
-        {
-            ViewModel.ShowCatalogCreationTool();
         }
 
         private void btnUpdateMod_Click(object sender, RoutedEventArgs e)

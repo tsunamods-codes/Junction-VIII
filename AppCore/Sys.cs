@@ -204,11 +204,6 @@ namespace Iros.Workshop
             get { return Path.Combine(_J8Folder, "Resources", "FF8_1.2_Eng_NVPatch"); }
         }
 
-        public static string PathToUlgpExe
-        {
-            get { return Path.Combine(_J8Folder, "Resources", "ulgp_v1.3.2", "ulgp.exe"); }
-        }
-
         public static string PathToWinCDEmuExe
         {
             get { return Path.Combine(_J8Folder, "Resources", "WinCDEmu", "PortableWinCDEmu.exe"); }

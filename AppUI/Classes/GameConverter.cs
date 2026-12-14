@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -847,40 +846,6 @@ namespace AppUI.Classes
         {
             string ff8ExePath = Path.Combine(Sys.PathToPatchedExeFolder, "ff8.exe");
             return !FileUtils.AreFilesEqual(ff8ExePath, Path.Combine(InstallPath, "ff8.exe"));
-        }
-
-        /// <summary>
-        /// Runs ulgp v1.3.2 with given arguments.
-        /// if <paramref name="sourcePath"/> is *.lgp then it will be dumped to <paramref name="destPath"/>,
-        /// otherwise <paramref name="sourcePath"/> is assumed to be a directory containing files to add to a new or existing .lgp
-        /// </summary>
-        private void RunUlgp(string sourcePath, string destPath)
-        {
-            try
-            {
-                ProcessStartInfo startInfo = new ProcessStartInfo()
-                {
-                    FileName = Sys.PathToUlgpExe,
-                    WorkingDirectory = Path.GetDirectoryName(Sys.PathToUlgpExe),
-                    Arguments = $"\"{sourcePath}\" \"{destPath}\"",
-                    CreateNoWindow = true,
-                    UseShellExecute = true,
-                    Verb = "runas", // ensures the process is started as Admin
-                };
-
-                using (Process proc = Process.Start(startInfo))
-                {
-                    proc.WaitForExit();
-                }
-            }
-            catch (Exception e)
-            {
-                Logger.Error(e);
-                SendMessage(
-                    $"{ResourceHelper.Get(StringKey.AnErrorOccurredStartingULGP)}",
-                    NLog.LogLevel.Error
-                );
-            }
         }
     }
 }

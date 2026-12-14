@@ -25,9 +25,6 @@
   <system:String x:Key="Language">Γλώσσα...</system:String>
 
   <system:String x:Key="Tools">Εργαλεία</system:String>
-  <system:String x:Key="CatalogModCreationTool"
-    >Εργαλείο σχεδιασμού Καταλόγου/Τροποίησης...</system:String>
-  <system:String x:Key="ChunkTool">Εργαλείο Τμημάτων Μεγέθους...</system:String>
   <system:String x:Key="IROTools">Εργαλεία IRO...</system:String>
 
   <system:String x:Key="Help">Βοήθεια</system:String>
@@ -122,8 +119,6 @@
 
   <!--Window Titles-->
   <system:String x:Key="GameLauncherWindowTitle">Εκκίνηση Παιχνιδιού</system:String>
-  <system:String x:Key="CatalogCreationWindowTitle"
-    >Εργαλείο σχεδιασμού Καταλόγου και Τροποίησης</system:String>
   <system:String x:Key="GameDriverWindowTitle"
     >Διαμόρφωση Ρυθμίσεων Προγράμματος Οδήγησης Παιχνιδιού</system:String>
   <system:String x:Key="UnexpectedErrorWindowTitle"
@@ -133,12 +128,10 @@
   <system:String x:Key="Requirements">Απαιτήσεις</system:String>
   <system:String x:Key="ExternalDownload">Εξωτερική λήψη;</system:String>
   <system:String x:Key="MissingPath">Ελλιπής Διαδρομή</system:String>
-  <system:String x:Key="ExtractComplete">Ολοκλήρωση της Εξαγωγής</system:String>
   <system:String x:Key="InsertDisc">Εισάγετε δίσκο</system:String>
   <system:String x:Key="MissingRequiredInput"
     >Λείπουν Απαιτούμενα Στοιχεία Εισαγωγής </system:String>
   <system:String x:Key="IROToolsWindowTitle">Εργαλεία IRO</system:String>
-  <system:String x:Key="ChunkToolWindowTitle">Εργαλείο Τμημάτων Μεγέθους</system:String>
   <system:String x:Key="ManageProfiles">Διαχείριση Προφίλ</system:String>
   <system:String x:Key="SetLanguageWindowTitle">Ορισμός Γλώσσας</system:String>
 
@@ -198,24 +191,9 @@
   <system:String x:Key="ProgramArgsHint">Εισαγωγή των παραμέτρων του προγράμματος</system:String>
 
   <!--Catalog Creation Window-->
-  <system:String x:Key="CreateMod">Δημιουργία Τροποποίησης</system:String>
-  <system:String x:Key="CreateCatalog">Δημιουργία Καταλόγου</system:String>
-  <system:String x:Key="MegaLinkGenerator">Δημιουργία Συνδέσμου MEGA</system:String>
 
-  <!--Chunk Tool Window-->
-  <system:String x:Key="SelectFlevelLabel">Επιλογή αρχείου Flevel:</system:String>
   <system:String x:Key="OutputFolderLabel">Φάκελος Εξαγωγής:</system:String>
 
-  <system:String x:Key="SectionHeader" xml:space="preserve"> Ενότητα # </system:String>
-  <system:String x:Key="Section1">Ενότητα 1 Παράθυρο Διαλόγου Πεδίου</system:String>
-  <system:String x:Key="Section2">Ενότητα 2 Μάτριξ Κάμερας</system:String>
-  <system:String x:Key="Section3">Ενότητα 3 Φόρτωση Μοντέλου</system:String>
-  <system:String x:Key="Section4">Ενότητα 4 Παλλέτα</system:String>
-  <system:String x:Key="Section5">Ενότητα 5 Πλέγμα βάδισης</system:String>
-  <system:String x:Key="Section6">Ενότητα 6 Χάρτης πλακιδίων (Αμεταχείριστος)</system:String>
-  <system:String x:Key="Section7">Ενότητα 7 Συναντήσεις</system:String>
-  <system:String x:Key="Section8">Ενότητα 8 Ενεργοποιητές</system:String>
-  <system:String x:Key="Section9">Ενότητα 9 Φόντο</system:String>
 
   <system:String x:Key="Extract">Εξαγωγή</system:String>
 
@@ -276,8 +254,6 @@
 
 Θέλετε να ενεργοποιήσετε αυτή την τροποποίηση παρ' όλα αυτά;</system:String>
 
-  <system:String x:Key="CannotOpenHelp"
-    >Αδυναμία ανοίγματος αρχείου βοήθειας - Το αρχείο Resources/Help/index.html δεν βρέθηκε</system:String>
 
   <system:String x:Key="SubscriptionIsAlreadyAdded">Η εγγραφή {0} ήδη προστέθηκε.</system:String>
   <system:String x:Key="AddedToSubscriptions">Προστέθηκε {0} στις συνδρομές.</system:String>
@@ -405,20 +381,10 @@
   <system:String x:Key="Downloading">Γίνεται λήψη</system:String>
   <system:String x:Key="Installing">Γίνεται εγκατάσταση</system:String>
 
-  <!--ChunkToolViewModel Strings-->
-  <system:String x:Key="PathToFlevelRequired"
-    >Απαιτείται η διαδρομή για το αρχείο Flevel.</system:String>
   <system:String x:Key="PathToOutputFolderRequired"
     >Απαιτείται η διαδρομή για φάκελο εξαγωγής.</system:String>
-  <system:String x:Key="SelectTheSectionsToExtract"
-    >Επιλογή των ενοτήτων για εξαγωγή.</system:String>
-  <system:String x:Key="FlevelFileDoesNotExistAtGivenPath"
-    >Το αρχείο Flevel δεν υπάρχει στη διαδρομή που καταχωρήθηκε.</system:String>
-  <system:String x:Key="OutputFolderDoesNotExist">Ο φάκελος εξαγωγής δεν υπάρχει.</system:String>
 
   <system:String x:Key="Complete">Ολοκληρώθηκε!</system:String>
-  <system:String x:Key="FailedToExtractTheErrorHasBeenLogged"
-    >Αποτυχία εξαγωγής. Tο σφάλμα καταγράφηκε</system:String>
 
   <!--ConfigureModViewModel Strings-->
   <system:String x:Key="ConfigureMod">Διαμόρφωση τροποποίησης</system:String>
@@ -568,28 +534,10 @@
   <system:String x:Key="EnterPathToFolderContainingIroFilesOrModFolders"
     >Εισαγωγή διαδρομής για φάκελο που περιέχει αρχεία .iroj ή/και φακέλους τροποποιήσεων.</system:String>
 
-  <!--MegaLinkGenUserControl Strings-->
-  <system:String x:Key="GenerateLinks">Παραγωγή Συνδέσμων</system:String>
 
-  <!--MegaLinkGenViewModel Strings-->
-  <system:String x:Key="GeneratingLinks">Σύνδεσμοι σε διαδικασία παραγωγής ...</system:String>
-  <system:String x:Key="FailedToGenerateLinks">Αποτυχία παραγωγή συνδέσμων</system:String>
-  <system:String x:Key="EnterMegaFolderIdToGenerateLinks"
-    >Πρόσθεσε έναν ΑΤ για φάκελο Mega προς παραγωγή συνδέσμων.</system:String>
-  <system:String x:Key="NoLinksFoundInFolder">Δεν βρέθηκε σύνδεσμος στον φάκελο</system:String>
 
-  <!--CreateModUserControl Strings-->
-  <system:String x:Key="Generate">Παραγωγή</system:String>
   <system:String x:Key="Info">Πληροφορίες</system:String>
-  <system:String x:Key="MakeSureToCopyToTheRootFolder"
-    >Βεβαιωθείτε πως η αντιγραφή {0} θα γίνει στον φάκελο προέλευσης της τροποίησής σας ώστε η εικόνα προεπισκόπισης να φορτώσει σωστά.</system:String>
 
-  <!--ModCreationViewModel Strings-->
-  <system:String x:Key="CouldNotLoadModXml"
-    >Αδυναμία φόρτωσης του αρχείου τροποποίησης xml</system:String>
-  <system:String x:Key="CouldNotSaveModXml"
-    >Αδυναμία αποθήκευσης του αρχείου τροποποίησης xml</system:String>
-  <system:String x:Key="SuccessfullySavedTo">Αποθηκεύτηκε επιτυχώς στο</system:String>
 
   <!--OpenProfileWindow Strings-->
   <system:String x:Key="Load Profile">Φόρτωση του προφίλ</system:String>
@@ -684,15 +632,8 @@
     >Προέκυψε σφάλμα κατά την αποσυμπίεση</system:String>
   <system:String x:Key="UnpackingComplete">Η αποσυμπίεση ολοκληρώθηκε!</system:String>
 
-  <!--CreateCatalogUserControl Strings-->
-  <system:String x:Key="RemoveMod">Κατάργηση Τροποποίησης</system:String>
   <system:String x:Key="Add">Προσθήκη</system:String>
 
-  <!--CatalogCreationViewModel Strings-->
-  <system:String x:Key="CouldNotLoadModXmlFromIroFile"
-    >Αδυναμία φόρτωσης αρχείου xml της Τροποποίησης από το αρχείο .iroj</system:String>
-  <system:String x:Key="CouldNotLoadCatalogXml"
-    >Αδυναμία φόρτωσης αρχείου xml για κατάλογο</system:String>
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="FailedToReadRequiredSpecXmlFile"
@@ -1103,8 +1044,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="NoDownloadSelected">Καμία λήψη δεν επιλέχθηκε</system:String>
   <system:String x:Key="SelectAModFirst">Πρώτα επιλέξτε μια τροποποίηση</system:String>
 
-  <system:String x:Key="FailedToSaveCatalogXml"
-    >Αποτυχία αποθήκευσης αρχείου καταλόγου xml</system:String>
 
   <system:String x:Key="ModNotActiveOnlyActivatedModsCanBeConfigured"
     >Η τροποποίηση δεν είναι ενεργή. Μπορούν να διαμορφωθούν μόνο οι ενεργοποιημένες τροποποιήσεις.</system:String>
@@ -1139,12 +1078,8 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="OriginalIro">Πρωτότυπο IRO:</system:String>
   <system:String x:Key="SourceIro">IRO Πηγή:</system:String>
 
-  <!--CreateModUserControl Strings-->
   <system:String x:Key="OuputsCurrentModXmlToBelow"
     >Εξάγει το τρέχον mod.xml στην περιοχή υπό του κειμένου.</system:String>
-  <system:String x:Key="SaveModXmlToFile">Αποθήκευση του mod.xml σε αρχείο</system:String>
-  <system:String x:Key="LoadModXmlFileToEdit"
-    >Φόρτωση ενός αρχείου mod.xml προς επεξεργασία</system:String>
 
   <system:String x:Key="GeneralSettingsTitle">Γενικές Ρυθμίσεις</system:String>
 
@@ -1157,22 +1092,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ModChangedSettingTo"
     >Η τροποποίηση{0} - άλλαξε τη ρύθμιση {1} σε {2}</system:String>
 
-  <system:String x:Key="OutputsCurrentCatalogXmlToBelow"
-    >Εξαγωγή του τρέχοντος catalog.xml στην περιοχή υπό του κειμένου.</system:String>
-  <system:String x:Key="SaveCatalogXmlToFile">Αποθήκευση του catalog.xml σε αρχείο</system:String>
-  <system:String x:Key="LoadCatalogXmlFileToEdit"
-    >Φόρτωση ενός αρχείου catalog.xml προς επεξεργασία</system:String>
-  <system:String x:Key="AddModToCatalog">Προσθήκη Τροποποίησης σε Κατάλογο</system:String>
-  <system:String x:Key="ImportModFromModXmlOrIro"
-    >Εισαγωγή τροποποίησης από mod.xml σε .iroj</system:String>
-  <system:String x:Key="SaveCatalogXml">Αποθήκευση καταλόγου .xml</system:String>
-  <system:String x:Key="SelectCatalogXmlToLoad"
-    >Επιλογή αρχείου catalog.xml προς φόρτωση</system:String>
-  <system:String x:Key="SelectModXmlOrIroFileToLoad"
-    >Επιλογή mod.xml ή αρχείο .iroj προς Φόρτωση</system:String>
-  <system:String x:Key="SelectImageToUse">Επιλογή εικόνας προς χρήση</system:String>
-  <system:String x:Key="SaveModXml">Αποθήκευση mod .xml</system:String>
-  <system:String x:Key="SelectModXmlToLoad">Επιλογή mod.xml προς Φόρτωση</system:String>
 
   <system:String x:Key="SaveAsIroTitle">Αποθήκευση ως .iroj</system:String>
   <system:String x:Key="SaveAsIropTitle">Αποθήκευση ως .irojp</system:String>
@@ -1182,7 +1101,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="SelectFolderToOutputUnpackedFiles"
     >Επιλογή φακέλου προς εξαγωγή αρχείων χωρίς πακέτο.</system:String>
 
-  <system:String x:Key="SelectFLevelLgpFile">Επιλογή αρχείου FLevel.lgp</system:String>
 
   <system:String x:Key="GameLauncherSettings"
     >Ρυθμίσεις προγράμματος εκκίνησης παιχνιδιού</system:String>
@@ -1269,8 +1187,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Διορθώστε τις κατηγορίες των παλιών Τροποποιήσεων που είναι σημειωμένες ως 'Άγνωστες', κάνοντας κλικ στο βέλος στη στήλη 'Κατηγορία' στην ενότητα 'Οι Τροποποιήσεις' μου.</system:String>
   <system:String x:Key="AppHint25"
     >Μπορείτε να βρείτε απαντήσεις σε πολλές ερωτήσεις ή προβλήματα στο φόρουμ στη διεύθυνση https://forums.qhimm.com.</system:String>
-  <system:String x:Key="AppHint26"
-    >Μπορείτε να βρείτε απαντήσεις σε πολλές ερωτήσεις ή προβλήματα από το μενού Βοήθεια.</system:String>
   <system:String x:Key="AppHint27"
     >Αλλάξτε τις ρυθμίσεις γραφικών του παιχνιδιού σας μεταβαίνοντας στις Ρυθμίσεις>Πρόγραμμα οδήγησης παιχνιδιού ...</system:String>
   <system:String x:Key="AppHint28"
@@ -1309,13 +1225,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ModManagerForFinalFantasy7"
     >Διαχειριστής Τροποποιήσεων για το Final Fantasy 8 ( Maintained by the Tsunamods Team )</system:String>
 
-  <system:String x:Key="ReleaseDateLabel">Ημερομηνία Κυκλοφορίας:</system:String>
-  <system:String x:Key="ImageLinkLabel">Σύνδεσμος Εικόνας:</system:String>
-  <system:String x:Key="InfoLinkLabel">Σύνδεσμος Πληροφοριών:</system:String>
-  <system:String x:Key="DownloadLinksHeader" xml:space="preserve"> Λήψη Συνδέσμων </system:String>
-  <system:String x:Key="AddLink">Προσθήκη Συνδέσμου</system:String>
 
-  <system:String x:Key="MegaFolderID">ID για φάκελο Mega:</system:String>
 
   <system:String x:Key="Miscellaneous">Διάφορα</system:String>
   <system:String x:Key="Animations">Κινούμενα Σχέδια</system:String>
@@ -1416,21 +1326,12 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Υπάρχει επαλήθευση αρχείων αγγλικών παιχνιδιών ...</system:String>
   <system:String x:Key="ErrorOnlyEnglishLanguageSupported"
     >ERROR: Only English language is supported. Consider installing FF8 in English (US) on Steam.</system:String>
-  <system:String x:Key="ExtractingLGPFiles">Εξαγωγή αρχείων .lgp ...</system:String>
-  <system:String x:Key="RenamingLanguageSpecificFiles"
-    >Μετονομασία αρχείων ειδικά για τη γλώσσα ...</system:String>
-  <system:String x:Key="CouldNotFindFileToRename"
-    >Δεν ήταν δυνατή η εύρεση αρχείου για μετονομασία: {0} ...</system:String>
-  <system:String x:Key="EncodingNewLGPFiles">Κωδικοποίηση νέων αρχείων .lgp ...</system:String>
-  <system:String x:Key="DeletingTemporaryFiles">Διαγραφή προσωρινών αρχείων ...</system:String>
   <system:String x:Key="BeginningToPollForGamePadInput"
     >Έναρξη ψηφοφορίας για είσοδο ελεγκτή ...</system:String>
   <system:String x:Key="WaitingForFF8WindowToBeVisible"
     >αναμονή για προβολή του παραθύρου FF8 (μέγιστο {0} δευτερόλεπτα) ...</system:String>
   <system:String x:Key="CouldNotFindFileToCopy"
     >Δεν ήταν δυνατή η εύρεση αρχείου για αντιγραφή: {0} ...</system:String>
-  <system:String x:Key="AnErrorOccurredStartingULGP"
-    >Παρουσιάστηκε σφάλμα κατά την έναρξη του ulgp.exe</system:String>
   <system:String x:Key="UpdatingPathsInSysSettings"
     >Ενημέρωση διαδρομών στο Sys.Settings με νέα διαδρομή εγκατάστασης</system:String>
   <system:String x:Key="ForceMinimizingProgram"
@@ -1465,11 +1366,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="DefaultMidiDevice">Προεπιλεγμένη συσκευή MIDI</system:String>
   <system:String x:Key="MidiDeviceNameFormat">{0}: {1}</system:String>
   <system:String x:Key="VolumeDisplayFormat">{0}: {1}</system:String>
-  <system:String x:Key="IdentifierLabel">ID:</system:String>
-  <system:String x:Key="CatalogNameLabel">Όνομα καταλόγου:</system:String>
-  <system:String x:Key="PreviewLabel">Προεπισκόπηση:</system:String>
-  <system:String x:Key="TagsLabel">Ετικέτες:</system:String>
-  <system:String x:Key="MetaVersionLabel">Έκδοση μεταδεδομένων:</system:String>
   <system:String x:Key="ChannelManagement">Διαχείριση καναλιών</system:String>
   <system:String x:Key="CheckForUpdatesButton">Έλεγχος για ενημερώσεις</system:String>
   <system:String x:Key="ControlsSaved">Τα χειριστήρια αποθηκεύτηκαν</system:String>
@@ -1542,9 +1438,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ControllerCannotRumble">Το επιλεγμένο χειριστήριο δεν υποστηρίζει δόνηση.</system:String>
   <system:String x:Key="ControllerHapticTestFailed">Αποτυχία δοκιμής απτικής ανάδρασης SDL: {0}</system:String>
   <system:String x:Key="ControllerRumbleTestFailed">Αποτυχία δοκιμής δόνησης SDL: {0}</system:String>
-  <system:String x:Key="CatalogXmlFiles">XML καταλόγου (*.xml)</system:String>
-  <system:String x:Key="ModXmlFiles">XML mod (*.xml)</system:String>
-  <system:String x:Key="IroFiles">Αρχεία IROJ (*.iroj)</system:String>
   <system:String x:Key="IroPatchFiles">Ενημερώσεις IROJ (*.irojp)</system:String>
   <system:String x:Key="AllFiles">Όλα τα αρχεία</system:String>
   <system:String x:Key="Ff8ExecutableFiles">Εκτελέσιμο αρχείο FF8 (*.exe)</system:String>

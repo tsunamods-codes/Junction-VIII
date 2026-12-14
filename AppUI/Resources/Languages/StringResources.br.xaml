@@ -23,9 +23,6 @@
   <system:String x:Key="Language">Língua...</system:String>
 
   <system:String x:Key="Tools">Ferramentas</system:String>
-  <system:String x:Key="CatalogModCreationTool"
-    >Ferramenta de criação de Catálogo/Mod...</system:String>
-  <system:String x:Key="ChunkTool">Ferramenta de Extração Seletiva...</system:String>
   <system:String x:Key="IROTools">Ferramentas IRO...</system:String>
 
   <system:String x:Key="Help">Ajuda</system:String>
@@ -116,8 +113,6 @@
 
   <!--Window Titles-->
   <system:String x:Key="GameLauncherWindowTitle">Inicializando Jogo</system:String>
-  <system:String x:Key="CatalogCreationWindowTitle"
-    >Ferramenta de Criação de Catálogo e Mod</system:String>
   <system:String x:Key="GameDriverWindowTitle">Configurar Padrões de Driver de Jogo</system:String>
   <system:String x:Key="UnexpectedErrorWindowTitle">Junction VIII - Erro Inesperado!</system:String>
   <system:String x:Key="AllowModToRun">Permitir que o Mod Rode?</system:String>
@@ -125,11 +120,9 @@
   <system:String x:Key="Requirements">Requisitos</system:String>
   <system:String x:Key="ExternalDownload">Download Externo?</system:String>
   <system:String x:Key="MissingPath">Caminho Faltando</system:String>
-  <system:String x:Key="ExtractComplete">Extração Completa</system:String>
   <system:String x:Key="InsertDisc">Inserir Disco</system:String>
   <system:String x:Key="MissingRequiredInput">Informação Necessária Faltando</system:String>
   <system:String x:Key="IROToolsWindowTitle">Ferramentas IRO</system:String>
-  <system:String x:Key="ChunkToolWindowTitle">Ferramenta de Extração Seletiva</system:String>
   <system:String x:Key="ManageProfiles">Gerenciar Perfis</system:String>
   <system:String x:Key="SetLanguageWindowTitle">Ajustar Língua</system:String>
 
@@ -187,24 +180,9 @@
   <system:String x:Key="ProgramArgsHint">Digite argumentos do programa</system:String>
 
   <!--Catalog Creation Window-->
-  <system:String x:Key="CreateMod">Criar Mod</system:String>
-  <system:String x:Key="CreateCatalog">Criar Catálogo</system:String>
-  <system:String x:Key="MegaLinkGenerator">Gerador de Link Mega</system:String>
 
-  <!--Chunk Tool Window-->
-  <system:String x:Key="SelectFlevelLabel">Selecionar FLEVEL:</system:String>
   <system:String x:Key="OutputFolderLabel">Pasta de Extração:</system:String>
 
-  <system:String x:Key="SectionHeader" xml:space="preserve"> Seção # </system:String>
-  <system:String x:Key="Section1">Seção 1 Diálogo de Script de Campo</system:String>
-  <system:String x:Key="Section2">Seção 2 Matriz da Câmera</system:String>
-  <system:String x:Key="Section3">Seção 3 Carregador de Modelos</system:String>
-  <system:String x:Key="Section4">Seção 4 Paleta</system:String>
-  <system:String x:Key="Section5">Seção 5 Terreno Andável</system:String>
-  <system:String x:Key="Section6">Seção 6 Mapa de Ladrilhos (Não usado)</system:String>
-  <system:String x:Key="Section7">Seção 7 Encontro</system:String>
-  <system:String x:Key="Section8">Seção 8 Gatilhos</system:String>
-  <system:String x:Key="Section9">Seção 9 Fundo</system:String>
 
   <system:String x:Key="Extract">Extrair</system:String>
 
@@ -265,8 +243,6 @@ Ative este mod somente se você confiar no autor e compreender os riscos. Você 
 
 Você ainda deseja ativar este mod?</system:String>
 
-  <system:String x:Key="CannotOpenHelp"
-    >Não foi possível abrir ajuda - Arquivo Resources/Help/index.html não encontrado</system:String>
 
   <system:String x:Key="SubscriptionIsAlreadyAdded"
     >A inscrição {0} já foi adicionada.</system:String>
@@ -392,19 +368,10 @@ Gostaria de abrir seu navegador para baixá-lo agora?</system:String>
   <system:String x:Key="Downloading">Baixando</system:String>
   <system:String x:Key="Installing">Instalando</system:String>
 
-  <!--ChunkToolViewModel Strings-->
-  <system:String x:Key="PathToFlevelRequired">Caminho de Flevel necessário.</system:String>
   <system:String x:Key="PathToOutputFolderRequired"
     >Caminho da pasta de extração necessário.</system:String>
-  <system:String x:Key="SelectTheSectionsToExtract"
-    >Selecione que seções quer extrair.</system:String>
-  <system:String x:Key="FlevelFileDoesNotExistAtGivenPath"
-    >Arquivo Flevel não existe no caminho dado.</system:String>
-  <system:String x:Key="OutputFolderDoesNotExist">Pasta de extração não existe.</system:String>
 
   <system:String x:Key="Complete">Completo!</system:String>
-  <system:String x:Key="FailedToExtractTheErrorHasBeenLogged"
-    >Não foi possível extrair. O erro foi registrado</system:String>
 
   <!--ConfigureModViewModel Strings-->
   <system:String x:Key="ConfigureMod">Configurar Mod</system:String>
@@ -549,26 +516,10 @@ Clique em 'Cancelar' para parar o processo.</system:String>
   <system:String x:Key="EnterPathToFolderContainingIroFilesOrModFolders"
     >Coloque o caminho de uma pasta contendo arquivos .iroj e/ou pastas de mods.</system:String>
 
-  <!--MegaLinkGenUserControl Strings-->
-  <system:String x:Key="GenerateLinks">Gerar Links</system:String>
 
-  <!--MegaLinkGenViewModel Strings-->
-  <system:String x:Key="GeneratingLinks">Gerando links ...</system:String>
-  <system:String x:Key="FailedToGenerateLinks">Não foi possível gerar links</system:String>
-  <system:String x:Key="EnterMegaFolderIdToGenerateLinks"
-    >Coloque o ID de uma Pasta Mega para gerar links.</system:String>
-  <system:String x:Key="NoLinksFoundInFolder">Não foram achados links na pasta</system:String>
 
-  <!--CreateModUserControl Strings-->
-  <system:String x:Key="Generate">Gerar</system:String>
   <system:String x:Key="Info">Informação</system:String>
-  <system:String x:Key="MakeSureToCopyToTheRootFolder"
-    >Certifique-se de copiar {0} á pasta root do seu mod para que a imagem de prévia carregue corretamente.</system:String>
 
-  <!--ModCreationViewModel Strings-->
-  <system:String x:Key="CouldNotLoadModXml">Não foi possível carregar mod xml</system:String>
-  <system:String x:Key="CouldNotSaveModXml">Não foi possível salvar mod xml</system:String>
-  <system:String x:Key="SuccessfullySavedTo">Salvo com êxito em</system:String>
 
   <!--OpenProfileWindow Strings-->
   <system:String x:Key="LoadProfile">Carregar Perfil</system:String>
@@ -661,15 +612,8 @@ Clique em 'Cancelar' para parar o processo.</system:String>
     >Um erro ocorreu ao desempacotar</system:String>
   <system:String x:Key="UnpackingComplete">Desempacotamento completo!</system:String>
 
-  <!--CreateCatalogUserControl Strings-->
-  <system:String x:Key="RemoveMod">Remover Mod</system:String>
   <system:String x:Key="Add">Adicionar</system:String>
 
-  <!--CatalogCreationViewModel Strings-->
-  <system:String x:Key="CouldNotLoadModXmlFromIroFile"
-    >Não foi possível carregar mod xml do arquivo .iroj</system:String>
-  <system:String x:Key="CouldNotLoadCatalogXml"
-    >Não foi possível carregar catalog xml</system:String>
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="FailedToReadRequiredSpecXmlFile"
@@ -1073,7 +1017,6 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
   <system:String x:Key="NoDownloadSelected">Nenhum download selecionado.</system:String>
   <system:String x:Key="SelectAModFirst">Selecione um mod primeiro.</system:String>
 
-  <system:String x:Key="FailedToSaveCatalogXml">Não foi possível salvar catalog xml</system:String>
 
   <system:String x:Key="ModNotActiveOnlyActivatedModsCanBeConfigured"
     >Mod não está ativo. Apenas mods ativos podem ser configurados.</system:String>
@@ -1106,12 +1049,8 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
   <system:String x:Key="OriginalIro">IRO original:</system:String>
   <system:String x:Key="SourceIro">IRO fonte:</system:String>
 
-  <!--CreateModUserControl Strings-->
   <system:String x:Key="OuputsCurrentModXmlToBelow"
     >Copia mod.xml atual para abaixo da área de texto.</system:String>
-  <system:String x:Key="SaveModXmlToFile">Salvar mod.xml para arquivo</system:String>
-  <system:String x:Key="LoadModXmlFileToEdit"
-    >Carregar um arquivo mod.xml para editar</system:String>
 
   <system:String x:Key="GeneralSettingsTitle">Configurações Gerais</system:String>
 
@@ -1123,20 +1062,6 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
     >Mod {0}, configuração {1} - nenhuma opção compatível pôde ser encontrada. Os seguintes mods todos restringem como ele pode ser configurado:\n\n{2}</system:String>
   <system:String x:Key="ModChangedSettingTo">Mod {0} - mudou configuração {1} to {2}</system:String>
 
-  <system:String x:Key="OutputsCurrentCatalogXmlToBelow"
-    >Copia catalog.xml atual para abaixo da área de texto.</system:String>
-  <system:String x:Key="SaveCatalogXmlToFile">Salvar catalog.xml para arquivo</system:String>
-  <system:String x:Key="LoadCatalogXmlFileToEdit"
-    >Carregar um arquivo catalog.xml para editar</system:String>
-  <system:String x:Key="AddModToCatalog">Adicionar mod ao catálogo</system:String>
-  <system:String x:Key="ImportModFromModXmlOrIro">Importar mod de mod.xml ou .iroj</system:String>
-  <system:String x:Key="SaveCatalogXml">Salvar Catalog .xml</system:String>
-  <system:String x:Key="SelectCatalogXmlToLoad">Selecionar catalog.xml para Carregar</system:String>
-  <system:String x:Key="SelectModXmlOrIroFileToLoad"
-    >Selecione arquivo mod.xml ou .iroj para Carregar</system:String>
-  <system:String x:Key="SelectImageToUse">Selecione imagem a usar</system:String>
-  <system:String x:Key="SaveModXml">Salvar mod .xml</system:String>
-  <system:String x:Key="SelectModXmlToLoad">Selecione mod.xml para Carregar</system:String>
 
   <system:String x:Key="SaveAsIroTitle">Salvar Como .iroj</system:String>
   <system:String x:Key="SaveAsIropTitle">Salvar Como .irojp</system:String>
@@ -1146,7 +1071,6 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
   <system:String x:Key="SelectFolderToOutputUnpackedFiles"
     >Selecione uma pasta de destino para arquivos desempacotados.</system:String>
 
-  <system:String x:Key="SelectFLevelLgpFile">Selecione arquivo FLevel.lgp</system:String>
 
   <system:String x:Key="GameLauncherSettings">Configurações de Launcher de Jogo</system:String>
 
@@ -1230,8 +1154,6 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
     >Conserte categorias 'Desconhecido' velhas clicando na seta da coluna Categoria embaixo de Meus Mods.</system:String>
   <system:String x:Key="AppHint25"
     >Você pode achar respostas a muitas perguntas ou problemas no fórum em https://forums.qhimm.com.</system:String>
-  <system:String x:Key="AppHint26"
-    >Você pode achar respostas a muitas perguntas ou problemas no menu de Ajuda.</system:String>
   <system:String x:Key="AppHint27"
     >Altere as configurações gráficas do jogo indo até Configurações>Driver de Jogo...</system:String>
   <system:String x:Key="AppHint28"
@@ -1269,15 +1191,7 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
   <system:String x:Key="ModManagerForFinalFantasy7"
     >Gerenciador de Mods para Final Fantasy 8 ( Maintained by the Tsunamods Team )</system:String>
 
-  <system:String x:Key="ReleaseDateLabel">Data de Lançamento:</system:String>
-  <system:String x:Key="ImageLinkLabel">Link de Imagem:</system:String>
-  <system:String x:Key="InfoLinkLabel">Link de Informação:</system:String>
-  <system:String
-    x:Key="DownloadLinksHeader"
-    xml:space="preserve"> Links de Download </system:String>
-  <system:String x:Key="AddLink">Adicionar Link</system:String>
 
-  <system:String x:Key="MegaFolderID">ID de Pasta Mega:</system:String>
 
   <system:String x:Key="Miscellaneous">Diversos</system:String>
   <system:String x:Key="Animations">Animações</system:String>
@@ -1375,21 +1289,12 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
     >Verificando se arquivos de jogo em Inglês existem ...</system:String>
   <system:String x:Key="ErrorOnlyEnglishLanguageSupported"
     >ERROR: Only English language is supported. Consider installing FF8 in English (US) on Steam.</system:String>
-  <system:String x:Key="ExtractingLGPFiles">Extraindo arquivos .lgp ...</system:String>
-  <system:String x:Key="RenamingLanguageSpecificFiles"
-    >Renomeando arquivos específos á linguagem ...</system:String>
-  <system:String x:Key="CouldNotFindFileToRename"
-    >Não foi possível encontrar arquivo para renomear: {0} ...</system:String>
-  <system:String x:Key="EncodingNewLGPFiles">Codificando novos arquivos .lgp ...</system:String>
-  <system:String x:Key="DeletingTemporaryFiles">Deletando arquivos temporários ...</system:String>
   <system:String x:Key="BeginningToPollForGamePadInput"
     >Começando a aguardar por informações do controle ...</system:String>
   <system:String x:Key="WaitingForFF8WindowToBeVisible"
     >Aguardando até janela de FF8 se tornar visível (máximo de {0} segundos) ...</system:String>
   <system:String x:Key="CouldNotFindFileToCopy"
     >Não foi possível encontrar arquivo para renomear: {0} ...</system:String>
-  <system:String x:Key="AnErrorOccurredStartingULGP"
-    >Um erro ocorreu ao inicializar ulgp.exe</system:String>
   <system:String x:Key="UpdatingPathsInSysSettings"
     >Atualizando caminhos em Sys.Settings com novo caminho de instalação</system:String>
   <system:String x:Key="ForceMinimizingProgram">forçando programa a minimizar ...</system:String>
@@ -1423,11 +1328,6 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
   <system:String x:Key="DefaultMidiDevice">Dispositivo MIDI padrão</system:String>
   <system:String x:Key="MidiDeviceNameFormat">{0}: {1}</system:String>
   <system:String x:Key="VolumeDisplayFormat">{0}: {1}</system:String>
-  <system:String x:Key="IdentifierLabel">ID:</system:String>
-  <system:String x:Key="CatalogNameLabel">Nome do catálogo:</system:String>
-  <system:String x:Key="PreviewLabel">Prévia:</system:String>
-  <system:String x:Key="TagsLabel">Etiquetas:</system:String>
-  <system:String x:Key="MetaVersionLabel">Versão dos metadados:</system:String>
   <system:String x:Key="ChannelManagement">Gerenciamento de canais</system:String>
   <system:String x:Key="CheckForUpdatesButton">Verificar atualizações</system:String>
   <system:String x:Key="ControlsSaved">Controles salvos</system:String>
@@ -1500,9 +1400,6 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
   <system:String x:Key="ControllerCannotRumble">O controle selecionado não pode vibrar.</system:String>
   <system:String x:Key="ControllerHapticTestFailed">Falha no teste háptico do SDL: {0}</system:String>
   <system:String x:Key="ControllerRumbleTestFailed">Falha no teste de vibração do SDL: {0}</system:String>
-  <system:String x:Key="CatalogXmlFiles">XML de catálogo (*.xml)</system:String>
-  <system:String x:Key="ModXmlFiles">XML de mod (*.xml)</system:String>
-  <system:String x:Key="IroFiles">Arquivos IROJ (*.iroj)</system:String>
   <system:String x:Key="IroPatchFiles">Patches IROJ (*.irojp)</system:String>
   <system:String x:Key="AllFiles">Todos os arquivos</system:String>
   <system:String x:Key="Ff8ExecutableFiles">Executável do FF8 (*.exe)</system:String>
