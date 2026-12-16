@@ -681,7 +681,7 @@ namespace Iros.Workshop
                                 );
                                 ModImporter.ImportMod(folder, modName, false, true);
                             }
-                            catch (DuplicateModException ex) when (ex.ModVersion.HasValue)
+                            catch (DuplicateModException ex) when (ex.ModVersion != null)
                             {
                                 Sys.Message(
                                     new WMessage($"Failed to import mod {name}: {ex.Message}", true)
@@ -691,7 +691,7 @@ namespace Iros.Workshop
                                         {
                                             name,
                                             ex.ModName,
-                                            ex.ModVersion.Value,
+                                            ex.ModVersion,
                                         },
                                         LoggedException = ex,
                                     }
@@ -760,7 +760,7 @@ namespace Iros.Workshop
                                 );
                                 ModImporter.ImportMod(iro, modName, true, true);
                             }
-                            catch (DuplicateModException ex) when (ex.ModVersion.HasValue)
+                            catch (DuplicateModException ex) when (ex.ModVersion != null)
                             {
                                 Sys.Message(
                                     new WMessage($"Failed to import mod {name}: {ex.Message}", true)
@@ -770,7 +770,7 @@ namespace Iros.Workshop
                                         {
                                             name,
                                             ex.ModName,
-                                            ex.ModVersion.Value,
+                                            ex.ModVersion,
                                         },
                                         LoggedException = ex,
                                     }
