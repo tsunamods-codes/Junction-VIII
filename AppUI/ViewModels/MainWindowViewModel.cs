@@ -965,7 +965,7 @@ namespace AppUI.ViewModels
             _previewMod = selected.InstallInfo.CachedDetails;
 
             PreviewModAuthor = selected.Author;
-            PreviewModVersion = selected.InstallInfo.CachedDetails.LatestVersion.Version.ToString();
+            PreviewModVersion = selected.InstallInfo.CachedDetails.LatestVersion.Version;
             PreviewModName = selected.Name;
             PreviewModReleaseDate = selected.ReleaseDate;
             PreviewModReleaseNotes = selected.InstallInfo.CachedDetails.LatestVersion.ReleaseNotes;
@@ -1030,7 +1030,7 @@ namespace AppUI.ViewModels
             _previewMod = selected.Mod;
 
             PreviewModAuthor = selected.Author;
-            PreviewModVersion = selected.Mod.LatestVersion.Version.ToString();
+            PreviewModVersion = selected.Mod.LatestVersion.Version;
             PreviewModName = selected.Name;
             PreviewModReleaseDate = selected.ReleaseDate;
             PreviewModReleaseNotes = selected.Mod.LatestVersion.ReleaseNotes;

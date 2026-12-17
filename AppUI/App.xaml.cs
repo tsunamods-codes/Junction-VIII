@@ -115,7 +115,7 @@ namespace AppUI
                                     {
                                         parm.Replace("iroj://mod/", "iroj://"),
                                     },
-                                    Version = 1,
+                                    Version = "1",
                                 },
                             };
 
