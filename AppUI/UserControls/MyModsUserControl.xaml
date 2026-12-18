@@ -88,7 +88,7 @@
     >
       <Style.Triggers>
         <DataTrigger Binding="{Binding HasOptions, FallbackValue='False'}" Value="False">
-          <Setter Property="Visibility" Value="Hidden" />
+          <Setter Property="Visibility" Value="Collapsed" />
         </DataTrigger>
       </Style.Triggers>
     </Style>
@@ -100,7 +100,7 @@
     >
       <Style.Triggers>
         <DataTrigger Binding="{Binding IsUpdateAvailable, FallbackValue='False'}" Value="False">
-          <Setter Property="Visibility" Value="Hidden" />
+          <Setter Property="Visibility" Value="Collapsed" />
         </DataTrigger>
       </Style.Triggers>
     </Style>
@@ -138,25 +138,16 @@
       <ListView.View>
         <GridView>
           <GridViewColumn x:Name="colName" Width="Auto" DisplayMemberBinding="{Binding Name}">
-            <GridViewColumnHeader
-              Content="{DynamicResource Name}"
-              SizeChanged="GridViewColumnHeader_SizeChanged"
-            />
+            <GridViewColumnHeader Content="{DynamicResource Name}" />
           </GridViewColumn>
           <GridViewColumn x:Name="colAuthor" Width="Auto" DisplayMemberBinding="{Binding Author}">
-            <GridViewColumnHeader
-              Content="{DynamicResource Author}"
-              SizeChanged="GridViewColumnHeader_SizeChanged"
-            />
+            <GridViewColumnHeader Content="{DynamicResource Author}" />
           </GridViewColumn>
           <GridViewColumn x:Name="colCategory" Width="140">
-            <GridViewColumnHeader
-              Content="{DynamicResource Category}"
-              SizeChanged="GridViewColumnHeader_SizeChanged"
-            />
+            <GridViewColumnHeader Content="{DynamicResource Category}" />
             <GridViewColumn.CellTemplate>
               <DataTemplate>
-                <Grid Width="{Binding ElementName=colCategory, Path=ActualWidth}">
+                <Grid>
                   <ComboBox
                     SelectedItem="{Binding Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                     ItemsSource="{Binding CategoryList}"
@@ -168,10 +159,7 @@
             </GridViewColumn.CellTemplate>
           </GridViewColumn>
           <GridViewColumn x:Name="colActive" Width="75">
-            <GridViewColumnHeader
-              Content="{DynamicResource Active}"
-              SizeChanged="GridViewColumnHeader_SizeChanged"
-            />
+            <GridViewColumnHeader Content="{DynamicResource Active}" />
             <GridViewColumn.CellTemplate>
               <DataTemplate>
                 <CheckBox
@@ -185,13 +173,10 @@
             </GridViewColumn.CellTemplate>
           </GridViewColumn>
           <GridViewColumn x:Name="colMisc" Width="300">
-            <GridViewColumnHeader
-              Content="{DynamicResource Miscellaneous}"
-              SizeChanged="GridViewColumnHeader_SizeChanged"
-            />
+            <GridViewColumnHeader Content="{DynamicResource Miscellaneous}" />
             <GridViewColumn.CellTemplate>
               <DataTemplate>
-                <WrapPanel>
+                <StackPanel Orientation="Horizontal">
                   <Button
                     Style="{StaticResource ConfigureModMiscButtonStyle}"
                     Content="{DynamicResource ConfigureMod}"
@@ -207,7 +192,7 @@
                     Margin="0,0,5,0"
                     Padding="5"
                   />
-                </WrapPanel>
+                </StackPanel>
               </DataTemplate>
             </GridViewColumn.CellTemplate>
           </GridViewColumn>
