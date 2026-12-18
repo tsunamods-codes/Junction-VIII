@@ -75,6 +75,39 @@ The file is deserialized by Junction VIII's catalog model. XML element names and
 
 `LatestVersion` also accepts `<ExtractInto>`, `<ExtractSubFolder>`, and repeated `<ApplyPatch>` elements for advanced packaging and update behavior.
 
+## Translating Display Text
+
+The selected **Junction VIII application language**, not the game's language, determines which text is displayed. Repeat `Name`, `Author`, `Description`, `Link`, and `DonationLink` inside a `<Mod>`, `ReleaseNotes` and `PreviewImage` inside `<LatestVersion>`, and `Description` inside a `<Requirement>` with a `lang` attribute. Keep each translation in the same parent as its default value:
+
+```xml
+<Mod>
+  <ID>8db9ba1a-99ec-4d07-9341-8f87e4ab07e7</ID>
+  <Name>Example Mod</Name>
+  <Author>Example Team</Author>
+  <Description>An example mod.</Description>
+  <Link>https://example.com/en/mod</Link>
+  <DonationLink>https://example.com/en/support</DonationLink>
+  <Name lang="it">Mod di esempio</Name>
+  <Author lang="it">Gruppo di esempio</Author>
+  <Description lang="it">Un esempio.</Description>
+  <Link lang="it">https://example.com/it/mod</Link>
+  <DonationLink lang="it">https://example.com/it/support</DonationLink>
+  <LatestVersion>
+    <Version>1.00</Version>
+    <ReleaseNotes>Initial release.</ReleaseNotes>
+    <PreviewImage>https://example.com/en/preview.png</PreviewImage>
+    <ReleaseNotes lang="it">Prima versione.</ReleaseNotes>
+    <PreviewImage lang="it">https://example.com/it/preview.png</PreviewImage>
+  </LatestVersion>
+</Mod>
+```
+
+Every translated element needs its own `lang` attribute. Accepted language codes are `en`, `fr`, `de`, `es`, `gr` (Greek; `el` is also accepted), `it`, `ja`, `zh`, and `pt-BR` (Brazilian Portuguese; `br` is also accepted). Japanese is not currently selectable as an application language. Codes are case-insensitive. Regional variants such as `it-IT` match their base language.
+
+For each field independently, Junction VIII chooses the matching language, then the element without `lang`, then `lang="en"`. Provide an untagged or English value for every field so it has a fallback. The catalog's `Name` attribute, categories, tags, IDs, download and patch links, and game compatibility are not translated; repeated download links remain mirrors.
+
+See [Translating Mod Text](MODS.md#translating-mod-text) for translating the mod's own manifest and configuration options. Catalog and manifest translations are maintained separately.
+
 ## Publishing an Update Patch
 
 First [create and test an `.irojp` patch](MODS.md#creating-an-update-patch) from the original and updated `.iroj` files. Upload both the full updated `.iroj` and the `.irojp` to direct download URLs.

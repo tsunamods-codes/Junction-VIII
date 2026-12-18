@@ -13,16 +13,14 @@ namespace AppUI.Classes
             bool includeLegacyDefault = false
         )
         {
-            return
-                mod.IsDefaultDescription
-                || (
-                    includeLegacyDefault
-                    && string.Equals(
-                        mod.Description,
-                        ModImporter.DefaultDescription,
-                        StringComparison.Ordinal
-                    )
+            return (
+                (mod.IsDefaultDescription || includeLegacyDefault)
+                && string.Equals(
+                    mod.Description,
+                    ModImporter.DefaultDescription,
+                    StringComparison.Ordinal
                 )
+            )
                 ? Get(StringKey.ImportedModDescription)
                 : mod.Description;
         }

@@ -395,6 +395,7 @@ namespace Iros.Workshop
 
         static Sys()
         {
+            AppWrapper.LocalizedText.LanguageProvider = () => Settings?.AppLanguage;
             _J8Exe = System.Diagnostics.Process.GetCurrentProcess().MainModule.FileName;
             _J8Folder = Path.GetDirectoryName(_J8Exe);
 

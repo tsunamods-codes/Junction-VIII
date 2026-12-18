@@ -863,7 +863,10 @@ namespace AppUI.ViewModels
             {
                 // remove newly installed mod from info cache incase it is stale or the install location changed
                 InstalledItem mod = Sys.Library.GetItem(e.ModID);
-                string mfile = mod.LatestInstalled.InstalledLocation;
+                string mfile = Path.Combine(
+                    Sys.Settings.LibraryLocation,
+                    mod.LatestInstalled.InstalledLocation
+                );
                 InstalledItem.RemoveFromInfoCache(mfile);
                 MyMods.ReloadModListFromUIThread(
                     MyMods.GetSelectedMod()?.InstallInfo.ModID,
@@ -1361,11 +1364,12 @@ namespace AppUI.ViewModels
 
         /// <summary>
         /// Opens the read-me of the selected mod being previewed.
-        /// First looks for .html -> .md -> .txt in that order.
+        /// Uses the selected manifest path, or the legacy readme filenames.
         /// </summary>
         internal void OpenPreviewModReadMe()
         {
-            InstalledVersion inst = Sys.Library.GetItem(_previewMod.ID)?.LatestInstalled;
+            InstalledItem item = Sys.Library.GetItem(_previewMod.ID);
+            InstalledVersion inst = item?.LatestInstalled;
 
             if (inst == null)
             {
@@ -1373,48 +1377,30 @@ namespace AppUI.ViewModels
                 return;
             }
 
-            bool hasReadmeFile = false;
             string tempDirPath = Path.Combine(Sys.SysFolder, "temp");
-            string tempFileName = null;
+            string readmePath = item.GetReadmePath();
 
-            string pathToTempFile;
-
-            Directory.CreateDirectory(tempDirPath);
-
-            if (inst.HasFile("readme.html"))
-            {
-                tempFileName = "readme.html";
-                hasReadmeFile = true;
-            }
-            else if (inst.HasFile("readme.md"))
-            {
-                tempFileName = "readme.md";
-                hasReadmeFile = true;
-            }
-            else if (inst.HasFile("readme.txt"))
-            {
-                tempFileName = "readme.txt";
-                hasReadmeFile = true;
-            }
-
-            if (!hasReadmeFile)
+            if (readmePath == null)
             {
                 Logger.Warn($"no readme file found for {_previewMod.Name} - {_previewMod.ID}");
                 return;
             }
 
-            if (tempFileName.Equals("readme.md", StringComparison.InvariantCultureIgnoreCase))
-            {
-                pathToTempFile = Path.Combine(tempDirPath, "readme.html"); // save .md file as .html so it can open in browser
-            }
-            else
-            {
-                pathToTempFile = Path.Combine(tempDirPath, tempFileName);
-            }
+            Directory.CreateDirectory(tempDirPath);
+            string extension = Path.GetExtension(readmePath);
+            string pathToTempFile = Path.Combine(
+                tempDirPath,
+                "readme"
+                    + (
+                        extension.Equals(".md", StringComparison.OrdinalIgnoreCase)
+                            ? ".html"
+                            : extension
+                    )
+            );
 
             try
             {
-                using (Stream s = inst.GetData(tempFileName))
+                using (Stream s = inst.GetData(readmePath))
                 {
                     using (
                         FileStream tempFile = new FileStream(
@@ -1855,19 +1841,12 @@ namespace AppUI.ViewModels
             NotifyPropertyChanged(nameof(WindowTitle));
             NotifyPropertyChanged(nameof(UpdateModButtonText));
 
-            foreach (var item in MyMods.ModList)
-            {
-                item.RaiseNotifyPropertyChangedForCategory();
-            }
-
-            foreach (var item in CatalogMods.CatalogModList)
-            {
-                item.RaiseNotifyPropertyChangedForCategory();
-            }
-
-            PreviewModCategory = ResourceHelper.Get(
-                ModLoadOrder.GetCategoryKey(_previewMod?.Category)
-            );
+            MyMods.ReloadModList(MyMods.GetSelectedMod()?.InstallInfo?.ModID);
+            CatalogMods.ReloadModList(CatalogMods.GetSelectedMod()?.Mod?.ID);
+            if ((TabIndex)SelectedTabIndex == TabIndex.BrowseCatalog)
+                UpdateModPreviewInfo(CatalogMods.GetSelectedMod());
+            else
+                UpdateModPreviewInfo(MyMods.GetSelectedMod());
 
             ReloadAvailableFilters();
         }

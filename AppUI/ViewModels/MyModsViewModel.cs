@@ -151,6 +151,85 @@ namespace AppUI.ViewModels
             _previousReloadOptions = new ReloadListOption();
         }
 
+        private readonly Dictionary<
+            InstalledItem,
+            (Mod Details, InstalledVersion Version)
+        > _localizedDetailsLoaded = new Dictionary<InstalledItem, (Mod, InstalledVersion)>();
+
+        private void LoadLocalizedDetails(InstalledItem item)
+        {
+            if (
+                _localizedDetailsLoaded.TryGetValue(item, out var loaded)
+                && loaded.Details == item.CachedDetails
+                && loaded.Version == item.LatestInstalled
+            )
+                return;
+
+            var info = item.GetModInfo();
+            if (info == null)
+                return;
+            _localizedDetailsLoaded[item] = (item.CachedDetails, item.LatestInstalled);
+
+            var details = item.CachedDetails;
+            if (info.NameTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+                details.NameTranslations = AppWrapper.LocalizedText.Merge(
+                    details.NameTranslations,
+                    info.NameTranslations
+                );
+            if (info.AuthorTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+                details.AuthorTranslations = AppWrapper.LocalizedText.Merge(
+                    details.AuthorTranslations,
+                    info.AuthorTranslations
+                );
+            if (info.LinkTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+                details.LinkTranslations = AppWrapper.LocalizedText.Merge(
+                    details.LinkTranslations,
+                    info.LinkTranslations
+                );
+            if (info.DonationLinkTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+                details.DonationLinkTranslations = AppWrapper.LocalizedText.Merge(
+                    details.DonationLinkTranslations,
+                    info.DonationLinkTranslations
+                );
+            if (info.DescriptionTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+            {
+                details.DescriptionTranslations = AppWrapper.LocalizedText.Merge(
+                    details.DescriptionTranslations,
+                    info.DescriptionTranslations
+                );
+                if (AppWrapper.LocalizedText.HasDefault(info.DescriptionTranslations))
+                    details.IsDefaultDescription = false;
+            }
+            if (info.ReleaseNotesTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+                details.LatestVersion.ReleaseNotesTranslations = AppWrapper.LocalizedText.Merge(
+                    details.LatestVersion.ReleaseNotesTranslations,
+                    info.ReleaseNotesTranslations
+                );
+            if (info.PreviewFileTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+            {
+                var previews = ModImporter.CachePreviewFiles(
+                    details.ID,
+                    info.PreviewFileTranslations,
+                    path =>
+                    {
+                        path = path.Replace('/', '\\');
+                        if (!item.LatestInstalled.HasFile(path))
+                            return null;
+                        using (Stream stream = item.LatestInstalled.GetData(path))
+                        using (var buffer = new MemoryStream())
+                        {
+                            stream.CopyTo(buffer);
+                            return buffer.ToArray();
+                        }
+                    }
+                );
+                details.LatestVersion.PreviewImageTranslations = AppWrapper.LocalizedText.Merge(
+                    details.LatestVersion.PreviewImageTranslations,
+                    previews
+                );
+            }
+        }
+
         /// <summary>
         /// Invokes the <see cref="SelectedModChanged"/> Event if not null.
         /// </summary>
@@ -206,6 +285,7 @@ namespace AppUI.ViewModels
 
                     if (File.Exists(pathToXml))
                     {
+                        InstalledItem.RemoveFromInfoCache(absolutePath);
                         Mod parsedModXml = new ModImporter().ParseModXmlFromSource(
                             absolutePath,
                             item.CachedDetails
@@ -232,6 +312,7 @@ namespace AppUI.ViewModels
             // if there are no mods installed then just clear the list and return since no extra filtering work needs to be done
             if (Sys.Library.Items.Count == 0)
             {
+                _localizedDetailsLoaded.Clear();
                 ClearModList();
                 lock (listLock)
                 {
@@ -241,6 +322,12 @@ namespace AppUI.ViewModels
                 RaiseSelectedModChanged(this, null); // raise selected change event so mod preview info panel is cleared
                 return;
             }
+
+            foreach (var removed in _localizedDetailsLoaded.Keys.Except(Sys.Library.Items).ToList())
+                _localizedDetailsLoaded.Remove(removed);
+
+            foreach (InstalledItem item in Sys.Library.Items)
+                LoadLocalizedDetails(item);
 
             categories = _previousReloadOptions.SetOrGetPreviousCategories(categories);
             searchText = _previousReloadOptions.SetOrGetPreviousSearchText(searchText);
