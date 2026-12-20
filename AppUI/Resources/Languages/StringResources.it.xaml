@@ -1520,4 +1520,14 @@ Junction VIII può riparare il problema automaticamente. Inserisce uno dei disch
   <system:String x:Key="DownloadFailedReportWithDetails"
     >Download non riuscito - Segnala il problema sul Discord di Tsunamods: {0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">N/D</system:String>
+  <system:String x:Key="IroPause">Pausa</system:String>
+  <system:String x:Key="IroResume">Riprendi</system:String>
+  <system:String x:Key="IroCancelled">Annullato.</system:String>
+  <system:String x:Key="IroCancelConfirmation">Annullare questa operazione?</system:String>
+  <system:String x:Key="IroFileExists">Questo file esiste già:</system:String>
+  <system:String x:Key="IroReplace">Sostituisci</system:String>
+  <system:String x:Key="IroReplaceAll">Sostituisci tutto</system:String>
+  <system:String x:Key="IroSkip">Salta</system:String>
+  <system:String x:Key="IroSkipAll">Salta tutto</system:String>
+  <system:String x:Key="IroConfirmPackOverwrite">{0} esiste già. Sostituirlo?</system:String>
 </ResourceDictionary>

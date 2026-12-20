@@ -1368,4 +1368,14 @@ Junction VIII 可以自动修复此问题。只需插入一张游戏光盘并重
   <system:String x:Key="DownloadFailedReportWithDetails"
     >下载失败，请在 Tsunamods 的 Discord 中报告此问题：{0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">不适用</system:String>
+  <system:String x:Key="IroPause">暂停</system:String>
+  <system:String x:Key="IroResume">继续</system:String>
+  <system:String x:Key="IroCancelled">已取消。</system:String>
+  <system:String x:Key="IroCancelConfirmation">取消此操作？</system:String>
+  <system:String x:Key="IroFileExists">此文件已存在：</system:String>
+  <system:String x:Key="IroReplace">替换</system:String>
+  <system:String x:Key="IroReplaceAll">全部替换</system:String>
+  <system:String x:Key="IroSkip">跳过</system:String>
+  <system:String x:Key="IroSkipAll">全部跳过</system:String>
+  <system:String x:Key="IroConfirmPackOverwrite">{0} 已存在。替换它？</system:String>
 </ResourceDictionary>

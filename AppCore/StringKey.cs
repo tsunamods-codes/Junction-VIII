@@ -709,5 +709,15 @@
         DownloadFailedWithDetails,
         DownloadFailedReportWithDetails,
         DownloadSpeedNotApplicable,
+        IroPause,
+        IroResume,
+        IroCancelled,
+        IroCancelConfirmation,
+        IroFileExists,
+        IroReplace,
+        IroReplaceAll,
+        IroSkip,
+        IroSkipAll,
+        IroConfirmPackOverwrite,
     }
 }

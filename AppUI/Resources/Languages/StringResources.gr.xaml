@@ -1547,4 +1547,14 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="DownloadFailedReportWithDetails"
     >Αποτυχία λήψης - Αναφέρετέ το στο Discord της Tsunamods: {0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">Μ/Δ</system:String>
+  <system:String x:Key="IroPause">Παύση</system:String>
+  <system:String x:Key="IroResume">Συνέχεια</system:String>
+  <system:String x:Key="IroCancelled">Ακυρώθηκε.</system:String>
+  <system:String x:Key="IroCancelConfirmation">Ακύρωση αυτής της ενέργειας;</system:String>
+  <system:String x:Key="IroFileExists">Αυτό το αρχείο υπάρχει ήδη:</system:String>
+  <system:String x:Key="IroReplace">Αντικατάσταση</system:String>
+  <system:String x:Key="IroReplaceAll">Αντικατάσταση όλων</system:String>
+  <system:String x:Key="IroSkip">Παράλειψη</system:String>
+  <system:String x:Key="IroSkipAll">Παράλειψη όλων</system:String>
+  <system:String x:Key="IroConfirmPackOverwrite">Το {0} υπάρχει ήδη. Αντικατάσταση;</system:String>
 </ResourceDictionary>

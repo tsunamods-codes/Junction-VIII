@@ -1428,4 +1428,14 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
   <system:String x:Key="DownloadFailedReportWithDetails"
     >ダウンロードに失敗しました。TsunamodsのDiscordに報告してください: {0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">該当なし</system:String>
+  <system:String x:Key="IroPause">一時停止</system:String>
+  <system:String x:Key="IroResume">再開</system:String>
+  <system:String x:Key="IroCancelled">キャンセルしました。</system:String>
+  <system:String x:Key="IroCancelConfirmation">この操作をキャンセルしますか？</system:String>
+  <system:String x:Key="IroFileExists">このファイルは既に存在します：</system:String>
+  <system:String x:Key="IroReplace">置換</system:String>
+  <system:String x:Key="IroReplaceAll">すべて置換</system:String>
+  <system:String x:Key="IroSkip">スキップ</system:String>
+  <system:String x:Key="IroSkipAll">すべてスキップ</system:String>
+  <system:String x:Key="IroConfirmPackOverwrite">{0}は既に存在します。置換しますか？</system:String>
 </ResourceDictionary>

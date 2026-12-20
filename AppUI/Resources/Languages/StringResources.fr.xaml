@@ -1536,4 +1536,14 @@ Junction VIII peut réparer cela automatiquement. Il vous suffit d'insérer un d
   <system:String x:Key="DownloadFailedReportWithDetails"
     >Échec du téléchargement. Veuillez le signaler sur le Discord de Tsunamods : {0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">S.O.</system:String>
+  <system:String x:Key="IroPause">Mettre en pause</system:String>
+  <system:String x:Key="IroResume">Reprendre</system:String>
+  <system:String x:Key="IroCancelled">Annulé.</system:String>
+  <system:String x:Key="IroCancelConfirmation">Annuler cette opération ?</system:String>
+  <system:String x:Key="IroFileExists">Ce fichier existe déjà :</system:String>
+  <system:String x:Key="IroReplace">Remplacer</system:String>
+  <system:String x:Key="IroReplaceAll">Tout remplacer</system:String>
+  <system:String x:Key="IroSkip">Ignorer</system:String>
+  <system:String x:Key="IroSkipAll">Tout ignorer</system:String>
+  <system:String x:Key="IroConfirmPackOverwrite">{0} existe déjà. Le remplacer ?</system:String>
 </ResourceDictionary>
