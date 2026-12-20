@@ -146,7 +146,7 @@
     <Group>Controls</Group>
     <Name>Use Gamepad Icons</Name>
     <Description>Use icon textures for gamepad buttons instead of "B1", "B2", etc. By default the PS1 icons are used from the game data.</Description>
-    <DefaultValue>ff8_use_gamepad_icons = false</DefaultValue>
+    <DefaultValue>ff8_use_gamepad_icons = true</DefaultValue>
     <TrueSetting>ff8_use_gamepad_icons = true</TrueSetting>
     <FalseSetting>ff8_use_gamepad_icons = false</FalseSetting>
   </Setting>

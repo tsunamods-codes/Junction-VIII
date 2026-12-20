@@ -146,7 +146,7 @@
     <Group>控制</Group>
     <Name>使用手柄按键图标</Name>
     <Description>使用手柄按键的图标贴图来替代 "B1"、"B2" 等文字。默认使用游戏数据中的 PS1 按键图标。</Description>
-    <DefaultValue>ff8_use_gamepad_icons = false</DefaultValue>
+    <DefaultValue>ff8_use_gamepad_icons = true</DefaultValue>
     <TrueSetting>ff8_use_gamepad_icons = true</TrueSetting>
     <FalseSetting>ff8_use_gamepad_icons = false</FalseSetting>
   </Setting>
