@@ -41,7 +41,7 @@
       IncludeAssets="none"
     />
     <PackageReference Include="SharpCompress">
-      <Version>0.50.7</Version>
+      <Version>0.50.12</Version>
     </PackageReference>
     <PackageReference Include="System.Runtime.Serialization.Formatters" Version="10.0.16" />
   </ItemGroup>
