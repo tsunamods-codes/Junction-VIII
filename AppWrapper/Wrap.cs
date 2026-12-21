@@ -21,6 +21,8 @@ namespace AppWrapper
         private static Dictionary<IntPtr, VArchiveData> _varchives = new();
         private static Dictionary<string, List<OverrideFile>> _mappedFiles = new();
         private static Dictionary<IntPtr, Queue<string>> _foundMatches = new();
+        private static readonly object _varchivesLock = new();
+        private static readonly object _foundMatchesLock = new();
         private static RuntimeProfile _profile;
         private static Process _process;
 
@@ -296,7 +298,8 @@ namespace AppWrapper
                 }
             }
 
-            _varchives.Clear();
+            lock (_varchivesLock)
+                _varchives.Clear();
             _mappedFiles.Clear();
 
             _varchives = null;
@@ -382,10 +385,10 @@ namespace AppWrapper
         {
             int ret = 0;
 
-            if (_varchives.ContainsKey(hObject))
+            lock (_varchivesLock)
             {
-                _varchives.Remove(hObject);
-                DebugLogger.WriteLine($">> HCloseHandle dummy handle {hObject}");
+                if (_varchives.Remove(hObject))
+                    DebugLogger.WriteLine($">> HCloseHandle dummy handle {hObject}");
             }
 
             return ret;
@@ -395,10 +398,13 @@ namespace AppWrapper
         {
             uint ret = 0;
 
-            if (_varchives.ContainsKey(hFile))
+            lock (_varchivesLock)
             {
-                //DebugLogger.WriteLine(" ---faking dummy file");
-                ret = 1;
+                if (_varchives.ContainsKey(hFile))
+                {
+                    //DebugLogger.WriteLine(" ---faking dummy file");
+                    ret = 1;
+                }
             }
 
             DebugLogger.DetailedWriteLine($">> GetFileType on {hFile}: {ret}");
@@ -419,12 +425,15 @@ namespace AppWrapper
             if (lpDistanceToMoveHigh != IntPtr.Zero)
                 offset |= ((long)Marshal.ReadInt32(lpDistanceToMoveHigh) << 32);
 
-            if (_varchives.ContainsKey(hFile))
+            lock (_varchivesLock)
             {
-                ret = _varchives[hFile].SetFilePointer(offset, (Win32.EMoveMethod)dwMoveMethod);
-                DebugLogger.WriteLine(
-                    $">> SetFilePointer on dummy handle {hFile} to {lDistanceTomove} by {dwMoveMethod}"
-                );
+                if (_varchives.TryGetValue(hFile, out VArchiveData archive))
+                {
+                    ret = archive.SetFilePointer(offset, (Win32.EMoveMethod)dwMoveMethod);
+                    DebugLogger.WriteLine(
+                        $">> SetFilePointer on dummy handle {hFile} to {lDistanceTomove} by {dwMoveMethod}"
+                    );
+                }
             }
 
             return ret;
@@ -441,15 +450,18 @@ namespace AppWrapper
             int ret = 0;
 
             uint _numBytesRead = 0;
-            if (_varchives.ContainsKey(handle))
+            lock (_varchivesLock)
             {
-                ret = _varchives[handle].ReadFile(bytes, numBytesToRead, ref _numBytesRead);
-                byte[] tmp = BitConverter.GetBytes(_numBytesRead);
-                Util.CopyToIntPtr(tmp, numBytesRead, tmp.Length);
-                DebugLogger.DetailedWriteLine(
-                    $">> ReadFile on dummy handle {handle}, bytesToRead {numBytesToRead}, bytesRead {_numBytesRead}"
-                );
-                return ret;
+                if (_varchives.TryGetValue(handle, out VArchiveData archive))
+                {
+                    ret = archive.ReadFile(bytes, numBytesToRead, ref _numBytesRead);
+                    byte[] tmp = BitConverter.GetBytes(_numBytesRead);
+                    Util.CopyToIntPtr(tmp, numBytesRead, tmp.Length);
+                    DebugLogger.DetailedWriteLine(
+                        $">> ReadFile on dummy handle {handle}, bytesToRead {numBytesToRead}, bytesRead {_numBytesRead}"
+                    );
+                    return ret;
+                }
             }
 
             return ret;
@@ -462,7 +474,8 @@ namespace AppWrapper
             DebugLogger.WriteLine(
                 $">> Creating dummy file handle {dummy} to access {of.Archive}\\{of.File}"
             );
-            _varchives[dummy] = va;
+            lock (_varchivesLock)
+                _varchives[dummy] = va;
 
             return dummy;
         }
@@ -848,7 +861,8 @@ namespace AppWrapper
                     dwAdditionalFlags
                 );
 
-                _foundMatches[searchHandle] = matches;
+                lock (_foundMatchesLock)
+                    _foundMatches[searchHandle] = matches;
 
                 string dbg =
                     $">> FindFirstFileExW for {searchHandle} found '{matches.Count + 1}' matches using {lpFileName}...";
@@ -876,31 +890,34 @@ namespace AppWrapper
 
         public static int HFindNextFileW(IntPtr hFindFile, IntPtr lpFindFileData)
         {
-            if (_foundMatches.ContainsKey(hFindFile))
+            lock (_foundMatchesLock)
             {
-                if (_foundMatches[hFindFile].Count > 0)
+                if (_foundMatches.TryGetValue(hFindFile, out Queue<string> matches))
                 {
-                    string nextMatch = _foundMatches[hFindFile].Dequeue();
-
-                    DebugLogger.WriteLine($">> FindNextFile for {hFindFile} : {nextMatch}");
-
-                    Win32.WIN32_FIND_DATA _lpFindFileData = new()
+                    if (matches.Count > 0)
                     {
-                        cFileName = nextMatch,
-                        cAlternateFileName = null,
-                        dwFileAttributes = Path.HasExtension(nextMatch)
-                            ? FileAttributes.Archive
-                            : FileAttributes.Directory,
-                    };
-                    byte[] tmp = Util.StructToBytes(_lpFindFileData);
-                    Util.CopyToIntPtr(tmp, lpFindFileData, tmp.Length);
+                        string nextMatch = matches.Dequeue();
 
-                    return 1;
-                }
-                else
-                {
-                    Win32.SetLastError(Win32.ERROR_NO_MORE_FILES);
-                    return -1; // Signal that we finished handling the virtual handler and we don't want to look up anymore
+                        DebugLogger.WriteLine($">> FindNextFile for {hFindFile} : {nextMatch}");
+
+                        Win32.WIN32_FIND_DATA _lpFindFileData = new()
+                        {
+                            cFileName = nextMatch,
+                            cAlternateFileName = null,
+                            dwFileAttributes = Path.HasExtension(nextMatch)
+                                ? FileAttributes.Archive
+                                : FileAttributes.Directory,
+                        };
+                        byte[] tmp = Util.StructToBytes(_lpFindFileData);
+                        Util.CopyToIntPtr(tmp, lpFindFileData, tmp.Length);
+
+                        return 1;
+                    }
+                    else
+                    {
+                        Win32.SetLastError(Win32.ERROR_NO_MORE_FILES);
+                        return -1; // Signal that we finished handling the virtual handler and we don't want to look up anymore
+                    }
                 }
             }
 
@@ -911,10 +928,10 @@ namespace AppWrapper
         {
             int ret = 0;
 
-            if (_foundMatches.ContainsKey(hFindFile))
+            lock (_foundMatchesLock)
             {
-                _foundMatches.Remove(hFindFile);
-                DebugLogger.WriteLine($">> HFindClose dummy handle {hFindFile}");
+                if (_foundMatches.Remove(hFindFile))
+                    DebugLogger.WriteLine($">> HFindClose dummy handle {hFindFile}");
             }
 
             return ret;
@@ -929,18 +946,24 @@ namespace AppWrapper
             byte[] tmp = Util.StructToBytes(_lpFileInformation);
             Util.CopyToIntPtr(tmp, lpFileInformation, tmp.Length);
 
-            if (result && _varchives.ContainsKey(hFile))
+            if (result)
             {
-                _lpFileInformation.FileSizeHigh = (uint)(_varchives[hFile].Size >> 32);
-                _lpFileInformation.FileSizeLow = (uint)(_varchives[hFile].Size & 0xffffffff);
+                lock (_varchivesLock)
+                {
+                    if (_varchives.TryGetValue(hFile, out VArchiveData archive))
+                    {
+                        _lpFileInformation.FileSizeHigh = (uint)(archive.Size >> 32);
+                        _lpFileInformation.FileSizeLow = (uint)(archive.Size & 0xffffffff);
 
-                // Update again the struct
-                tmp = Util.StructToBytes(_lpFileInformation);
-                Util.CopyToIntPtr(tmp, lpFileInformation, tmp.Length);
+                        // Update again the struct
+                        tmp = Util.StructToBytes(_lpFileInformation);
+                        Util.CopyToIntPtr(tmp, lpFileInformation, tmp.Length);
 
-                DebugLogger.DetailedWriteLine(
-                    $">> Overriding GetFileInformationByHandle for dummy file {hFile}: {_varchives[hFile].Size} bytes"
-                );
+                        DebugLogger.DetailedWriteLine(
+                            $">> Overriding GetFileInformationByHandle for dummy file {hFile}: {archive.Size} bytes"
+                        );
+                    }
+                }
             }
 
             return result ? 1 : 0;
@@ -958,12 +981,15 @@ namespace AppWrapper
         {
             // DebugLogger.DetailedWriteLine("DuplicateHandle on {0}", hSourceHandle);
 
-            if (_varchives.ContainsKey(hSourceHandle))
+            lock (_varchivesLock)
             {
-                _varchives[lpTargetHandle] = _varchives[hSourceHandle];
-                DebugLogger.DetailedWriteLine(
-                    $">> Duplicating dummy handle {hSourceHandle} to {lpTargetHandle}"
-                );
+                if (_varchives.TryGetValue(hSourceHandle, out VArchiveData archive))
+                {
+                    _varchives[lpTargetHandle] = archive;
+                    DebugLogger.DetailedWriteLine(
+                        $">> Duplicating dummy handle {hSourceHandle} to {lpTargetHandle}"
+                    );
+                }
             }
 
             return 1;
@@ -973,10 +999,13 @@ namespace AppWrapper
         {
             uint ret = uint.MaxValue;
 
-            if (_varchives.ContainsKey(hFile))
+            lock (_varchivesLock)
             {
-                DebugLogger.WriteLine($">> GetFileSize on dummy handle {hFile}");
-                ret = _varchives[hFile].GetFileSize(lpFileSizeHigh);
+                if (_varchives.TryGetValue(hFile, out VArchiveData archive))
+                {
+                    DebugLogger.WriteLine($">> GetFileSize on dummy handle {hFile}");
+                    ret = archive.GetFileSize(lpFileSizeHigh);
+                }
             }
 
             return ret;
@@ -986,13 +1015,16 @@ namespace AppWrapper
         {
             int ret = 0;
 
-            if (_varchives.ContainsKey(hFile))
+            lock (_varchivesLock)
             {
-                DebugLogger.WriteLine($">> GetFileSizeEx on dummy handle {hFile}");
-                byte[] tmp = BitConverter.GetBytes(_varchives[hFile].Size);
-                Util.CopyToIntPtr(tmp, lpFileSize, tmp.Length);
+                if (_varchives.TryGetValue(hFile, out VArchiveData archive))
+                {
+                    DebugLogger.WriteLine($">> GetFileSizeEx on dummy handle {hFile}");
+                    byte[] tmp = BitConverter.GetBytes(archive.Size);
+                    Util.CopyToIntPtr(tmp, lpFileSize, tmp.Length);
 
-                ret = 1;
+                    ret = 1;
+                }
             }
 
             return ret;
@@ -1007,19 +1039,20 @@ namespace AppWrapper
         {
             int ret = 0;
 
-            if (_varchives.ContainsKey(hFile))
+            lock (_varchivesLock)
             {
-                ret = _varchives[hFile]
-                    .SetFilePointerEx(
+                if (_varchives.TryGetValue(hFile, out VArchiveData archive))
+                {
+                    ret = archive.SetFilePointerEx(
                         hFile,
                         liDistanceToMove,
                         lpNewFilePointer,
                         (uint)dwMoveMethod
                     );
-
-                DebugLogger.WriteLine(
-                    $">> SetFilePointerEx on dummy handle {hFile} to {liDistanceToMove} by {dwMoveMethod}"
-                );
+                    DebugLogger.WriteLine(
+                        $">> SetFilePointerEx on dummy handle {hFile} to {liDistanceToMove} by {dwMoveMethod}"
+                    );
+                }
             }
 
             return ret;

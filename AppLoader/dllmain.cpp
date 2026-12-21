@@ -131,7 +131,23 @@ static int(WINAPI *GameWinMain)(HINSTANCE hInstance, HINSTANCE hPrevInstance, LP
 
 DWORD currentMainThreadId = 0;
 HANDLE currentMainThread = nullptr;
-BOOL inDotNetCode = false;
+thread_local BOOL inDotNetCode = false;
+
+class DotNetCodeScope
+{
+    BOOL previous;
+
+  public:
+    DotNetCodeScope() : previous(inDotNetCode)
+    {
+        inDotNetCode = true;
+    }
+
+    ~DotNetCodeScope()
+    {
+        inDotNetCode = previous;
+    }
+};
 
 // FUNCTIONS -------------------------------------
 
@@ -161,9 +177,8 @@ HANDLE WINAPI _CreateFile2(LPCWSTR lpFileName, DWORD dwDesiredAccess, DWORD dwSh
 
     if (exports.CreateFileW && !inDotNetCode)
     {
-        inDotNetCode = true;
+        DotNetCodeScope scope;
         ret = exports.CreateFileW(lpFileName, dwDesiredAccess, dwShareMode, pCreateExParams ? pCreateExParams->lpSecurityAttributes : nullptr, dwCreationDisposition, (pCreateExParams ? pCreateExParams->dwFileAttributes : 0) | (pCreateExParams ? pCreateExParams->dwFileFlags : 0), pCreateExParams ? pCreateExParams->hTemplateFile : nullptr);
-        inDotNetCode = false;
     }
 
     if (ret == nullptr)
@@ -180,9 +195,8 @@ HANDLE WINAPI _CreateFileW(LPCWSTR lpFileName, DWORD dwDesiredAccess, DWORD dwSh
     {
         if (!inDotNetCode)
         {
-            inDotNetCode = true;
+            DotNetCodeScope scope;
             ret = exports.CreateFileW(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile);
-            inDotNetCode = false;
         }
     }
 
@@ -335,9 +349,8 @@ BOOL WINAPI _GetFileInformationByHandle(HANDLE hFile, LPBY_HANDLE_FILE_INFORMATI
     {
         if (!inDotNetCode)
         {
-            inDotNetCode = true;
+            DotNetCodeScope scope;
             ret = exports.GetFileInformationByHandle(hFile, lpFileInformation);
-            inDotNetCode = false;
         }
     }
 
