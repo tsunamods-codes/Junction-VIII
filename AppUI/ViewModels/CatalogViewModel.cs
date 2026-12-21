@@ -1046,8 +1046,6 @@ namespace AppUI.ViewModels
             Download(new List<string>() { link }, downloadInfo);
         }
 
-        private CancellationTokenSource _megaDownloadCancelTokenSource;
-
         public void Download(IEnumerable<string> links, DownloadItem downloadInfo)
         {
             downloadInfo.HasStarted = true;
@@ -1161,7 +1159,6 @@ namespace AppUI.ViewModels
                         downloadInfo.PerformCancel = () =>
                         {
                             fileDownload.CancelAsync();
-                            downloadInfo.OnCancel?.Invoke();
                         };
 
                         fileDownload.DownloadProgressChanged += WebRequest_DownloadProgressChanged;
@@ -1191,7 +1188,6 @@ namespace AppUI.ViewModels
                         downloadInfo.PerformCancel = () =>
                         {
                             gdriveDownload.CancelAsync();
-                            downloadInfo.OnCancel?.Invoke();
                         };
 
                         gdriveDownload.DownloadProgressChanged +=
@@ -1213,6 +1209,13 @@ namespace AppUI.ViewModels
                     case LocationType.MegaSharedFolder:
                         string[] parts = location.Split(',');
                         bool wasCanceled = false;
+                        var megaDownloadCancelTokenSource = new CancellationTokenSource();
+                        Action completeMegaCancellation = () =>
+                        {
+                            megaDownloadCancelTokenSource.Dispose();
+                            downloadInfo.OnCancel?.Invoke();
+                            RemoveFromDownloadList(downloadInfo);
+                        };
 
                         downloadInfo.PerformCancel = () =>
                         {
@@ -1220,20 +1223,12 @@ namespace AppUI.ViewModels
 
                             try
                             {
-                                _megaDownloadCancelTokenSource?.Cancel();
+                                megaDownloadCancelTokenSource.Cancel();
                             }
                             catch (Exception dex)
                             {
                                 Logger.Error(dex);
                             }
-                            finally
-                            {
-                                _megaDownloadCancelTokenSource?.Dispose();
-                                _megaDownloadCancelTokenSource = null;
-                            }
-
-                            downloadInfo.OnCancel?.Invoke();
-                            RemoveFromDownloadList(downloadInfo);
                         };
 
                         var client = new MegaApiClient();
@@ -1244,11 +1239,17 @@ namespace AppUI.ViewModels
                                 {
                                     if (wasCanceled)
                                     {
+                                        if (!loginResult.IsFaulted && !loginResult.IsCanceled)
+                                        {
+                                            client.LogoutAsync();
+                                        }
+                                        completeMegaCancellation();
                                         return; // don't continue after async login since user already canceled download
                                     }
 
                                     if (loginResult.IsFaulted)
                                     {
+                                        megaDownloadCancelTokenSource.Dispose();
                                         Sys.Message(
                                             new WMessage(
                                                 string.Format(
@@ -1284,6 +1285,8 @@ namespace AppUI.ViewModels
 
                                     if (wasCanceled)
                                     {
+                                        client.LogoutAsync();
+                                        completeMegaCancellation();
                                         return; // don't continue after async login since user already canceled download
                                     }
 
@@ -1308,27 +1311,25 @@ namespace AppUI.ViewModels
                                             }
                                         );
 
-                                        _megaDownloadCancelTokenSource =
-                                            new CancellationTokenSource();
                                         Task downloadTask = client.DownloadFileAsync(
                                             fileNode,
                                             downloadInfo.SaveFilePath,
                                             progressHandler,
-                                            _megaDownloadCancelTokenSource.Token
+                                            megaDownloadCancelTokenSource.Token
                                         );
 
                                         downloadTask.ContinueWith(
                                             (downloadResult) =>
                                             {
-                                                _megaDownloadCancelTokenSource?.Dispose();
-                                                _megaDownloadCancelTokenSource = null;
                                                 client.LogoutAsync();
 
-                                                if (downloadResult.IsCanceled)
+                                                if (wasCanceled || downloadResult.IsCanceled)
                                                 {
+                                                    completeMegaCancellation();
                                                     return;
                                                 }
 
+                                                megaDownloadCancelTokenSource.Dispose();
                                                 if (downloadResult.IsFaulted)
                                                 {
                                                     Sys.Message(
@@ -1355,6 +1356,7 @@ namespace AppUI.ViewModels
                                     }
                                     else
                                     {
+                                        megaDownloadCancelTokenSource.Dispose();
                                         Sys.Message(
                                             new WMessage(
                                                 string.Format(
@@ -1474,6 +1476,7 @@ namespace AppUI.ViewModels
 
             if (e.Cancelled)
             {
+                item.OnCancel?.Invoke();
                 RemoveFromDownloadList(item);
             }
             else if (e.Error != null)
