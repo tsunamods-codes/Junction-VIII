@@ -26,6 +26,8 @@ namespace AppUI.ViewModels
             @"HKEY_CLASSES_ROOT\Directory\shell\Pack into IROJ";
         private const string UnpackContextMenuKey =
             @"HKEY_CLASSES_ROOT\JunctionVIIIIROJ\shell\Unpack IROJ";
+        private const string IroProgIdKey = @"HKEY_CLASSES_ROOT\JunctionVIIIIROJ";
+        private const string IropProgIdKey = @"HKEY_CLASSES_ROOT\JunctionVIIIIROJP";
 
         private string _fF7ExePathInput;
         private string _libraryPathInput;
@@ -874,13 +876,14 @@ namespace AppUI.ViewModels
                     "",
                     $"JunctionVIIIIROJ"
                 );
+                RegistryHelper.SetValueIfChanged(IroProgIdKey, "", "Junction VIII Mod");
                 RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\.iroj\\DefaultIcon",
+                    $"{IroProgIdKey}\\DefaultIcon",
                     "",
                     $"\"{Sys._J8Exe}\""
                 );
                 RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\.iroj\\shell\\open\\command",
+                    $"{IroProgIdKey}\\shell\\open\\command",
                     "",
                     $"\"{Sys._J8Exe}\" /OPENIRO:\"%1\""
                 );
@@ -891,13 +894,14 @@ namespace AppUI.ViewModels
                     "",
                     $"JunctionVIIIIROJP"
                 );
+                RegistryHelper.SetValueIfChanged(IropProgIdKey, "", "Junction VIII Mod Patch");
                 RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\.irojp\\DefaultIcon",
+                    $"{IropProgIdKey}\\DefaultIcon",
                     "",
                     $"\"{Sys._J8Exe}\""
                 );
                 RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\.irojp\\shell\\open\\command",
+                    $"{IropProgIdKey}\\shell\\open\\command",
                     "",
                     $"\"{Sys._J8Exe}\" /OPENIROP:\"%1\""
                 );
@@ -930,6 +934,9 @@ namespace AppUI.ViewModels
             {
                 RegistryHelper.DeleteKey("HKEY_CLASSES_ROOT\\.iroj");
                 RegistryHelper.DeleteKey("HKEY_CLASSES_ROOT\\.irojp");
+                RegistryHelper.DeleteKey($"{IroProgIdKey}\\DefaultIcon");
+                RegistryHelper.DeleteKey($"{IroProgIdKey}\\shell\\open");
+                RegistryHelper.DeleteKey(IropProgIdKey);
 
                 //Refresh Shell/Explorer so icon cache updates
                 //do this now because we don't care so much about assoc. URL if it fails
