@@ -767,8 +767,13 @@ namespace AppUI.ViewModels
 
         private void CatalogList_RefreshRequested()
         {
-            SearchText = "";
-            ReloadAvailableFilters(recheckFilters: false);
+            App.Current.Dispatcher.Invoke(() =>
+            {
+                MyMods.ScanForModUpdates();
+                MyMods.ReloadModListFromUIThread(MyMods.GetSelectedMod()?.InstallInfo.ModID);
+                SearchText = "";
+                ReloadAvailableFilters(recheckFilters: false);
+            });
         }
 
         /// <summary>

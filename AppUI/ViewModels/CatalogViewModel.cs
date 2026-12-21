@@ -520,7 +520,9 @@ namespace AppUI.ViewModels
 
                 Directory.CreateDirectory(Path.Combine(Sys.SysFolder, "temp"));
 
-                int subTotalCount = Sys.Settings.SubscribedUrls.Count; // amount of subscriptions to update
+                string[] subscribedUrls = Sys.Settings.SubscribedUrls.ToArray();
+                // Keep one pending item until all downloads have been queued.
+                int subTotalCount = subscribedUrls.Length + 1;
                 int subUpdateCount = 0; // amount of subscriptions updated
 
                 if (File.Exists(catFile))
@@ -542,17 +544,18 @@ namespace AppUI.ViewModels
                     Sys.SetNewCatalog(new Catalog());
                 }
 
-                if (Sys.Settings.SubscribedUrls.Count == 0)
+                if (subscribedUrls.Length == 0)
                 {
                     if (File.Exists(catFile))
                     {
                         File.Delete(catFile);
                     }
                     ReloadModList();
+                    RefreshListRequested?.Invoke();
                     return;
                 }
 
-                foreach (string subUrl in Sys.Settings.SubscribedUrls.ToArray())
+                foreach (string subUrl in subscribedUrls)
                 {
                     Subscription sub = Sys.Settings.Subscriptions.Find(s =>
                         s.Url.Equals(subUrl, StringComparison.InvariantCultureIgnoreCase)
@@ -588,8 +591,6 @@ namespace AppUI.ViewModels
                         download.IProc = new Install.InstallProcedureCallback(e =>
                         {
                             bool success = (e.Error == null && e.Cancelled == false);
-                            subUpdateCount++;
-
                             if (success)
                             {
                                 try
@@ -670,6 +671,7 @@ namespace AppUI.ViewModels
 
                             lock (countLock)
                             {
+                                subUpdateCount++;
                                 isDoneDownloading = (subUpdateCount == subTotalCount);
                             }
 
@@ -689,6 +691,19 @@ namespace AppUI.ViewModels
                             subTotalCount -= 1; // This catalog does not have to be updated
                         }
                     }
+                }
+
+                bool allDownloadsCompleted;
+                lock (countLock)
+                {
+                    subTotalCount--;
+                    allDownloadsCompleted = subUpdateCount > 0 && subUpdateCount == subTotalCount;
+                }
+
+                if (allDownloadsCompleted)
+                {
+                    ReloadModList(GetSelectedMod()?.Mod.ID);
+                    RefreshListRequested?.Invoke();
                 }
             });
 
