@@ -179,3 +179,5 @@ The catalog only describes the mod and where to download it; it does not host th
 The subscription URL must begin with `iroj://`. A normal `https://...` URL pasted directly into the subscription field is not accepted. The catalog XML must be downloadable without an interactive sign-in page.
 
 After a catalog refresh finishes, **My Mods** automatically checks for mod updates using each mod's update settings. A separate refresh in **My Mods** is not needed.
+
+Opening an `iroj://Url/https$example.com/mod.iroj` link downloads the mod instead of adding it as a catalog subscription. Direct mod links can also use `iroj://mod/https$example.com/mod.iroj`.

@@ -167,28 +167,30 @@ namespace AppUI
                 if (parm.StartsWith("iroj://", StringComparison.InvariantCultureIgnoreCase))
                 {
                     // check if its a catalog url or a mod download url
-                    if (parm.StartsWith("iroj://mod/"))
+                    if (parm.StartsWith("iroj://mod/", StringComparison.InvariantCultureIgnoreCase))
                     {
                         App.Current.Dispatcher.Invoke(() =>
                         {
-                            Mod newMod = new Mod()
-                            {
-                                Name = Path.GetFileName(parm),
-                                ID = Guid.NewGuid(),
-                                LatestVersion = new ModVersion()
-                                {
-                                    Links = new System.Collections.Generic.List<string>()
-                                    {
-                                        parm.Replace("iroj://mod/", "iroj://"),
-                                    },
-                                    Version = 1,
-                                },
-                            };
-
-                            Install.DownloadAndInstall(newMod);
-
                             MainWindow window = App.Current.MainWindow as MainWindow;
-                            window.ViewModel.SelectedTabIndex = 1;
+                            const string modPrefix = "iroj://mod/";
+                            string modLocation = parm.Substring(modPrefix.Length);
+                            string formattedLocation = "iroj://" + modLocation;
+                            if (LocationUtil.TryParse(formattedLocation, out _, out _))
+                            {
+                                modLocation = formattedLocation;
+                            }
+                            else
+                            {
+                                int separator = modLocation.IndexOf('$');
+                                if (separator >= 0)
+                                {
+                                    modLocation =
+                                        modLocation.Substring(0, separator)
+                                        + "://"
+                                        + modLocation.Substring(separator + 1);
+                                }
+                            }
+                            window.ViewModel.DownloadIrosModUrl(modLocation);
                         });
                     }
                     else
