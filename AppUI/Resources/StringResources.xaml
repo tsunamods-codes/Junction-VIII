@@ -1456,7 +1456,7 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
   <system:String x:Key="DownloadStartingUrl">Starting download using URL: {0}</system:String>
   <system:String x:Key="DownloadFailedWithDetails">Failed to download: {0}</system:String>
   <system:String x:Key="DownloadFailedReportWithDetails"
-    >Failed to download - Please report this in the Tsunamods Discord: {0}</system:String>
+    >Failed to download - Please report this in the Tsunamods or Qhimm Discord: {0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">N/A</system:String>
   <system:String x:Key="IroPause">Pause</system:String>
   <system:String x:Key="IroResume">Resume</system:String>
