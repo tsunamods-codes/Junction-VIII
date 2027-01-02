@@ -139,7 +139,7 @@ The root element must be `<ModInfo>`. The entries below are read directly from t
 | `LoadLibrary`, `LoadAssembly`, `LoadPlugin` | Declares code libraries, managed assemblies, or plugins to load with the mod. Each element contains a package-relative file path. See [Code and Plugins](#code-and-plugins). |
 | `LoadPrograms` | Declares helper executables to start for the mod. See [Helper Programs](#helper-programs). |
 | `FFNxConfig` | Requests FFNx TOML setting overrides. See [FFNx Settings](#ffnx-settings). |
-| `Compatibility` | Declares mod/version requirements, conflicts, or configuration constraints. See [Mod Compatibility](#mod-compatibility). |
+| `Compatibility` | Declares mod/version requirements, recommendations, conflicts, or configuration constraints. See [Mod Compatibility](#mod-compatibility). |
 | `OrderConstraints` | Declares preferred ordering relative to other mods by GUID. |
 | `Variable` | Advanced runtime variable declaration. Names must not collide with another active mod's declared variable. |
 
@@ -193,7 +193,7 @@ Translations follow the selected **Junction VIII application language**, indepen
 
 For list choices, keep the existing `Name`, `PreviewFile`, and `PreviewAudio` attributes as defaults and put translated elements inside the same `<Option>`. Preview and readme paths are relative to the mod root, and the files must be included in the package. Readmes must be `.html`, `.md`, or `.txt`; when no matching or default `<Readme>` is declared, Junction VIII looks for `readme.html`, `readme.md`, then `readme.txt` at the root. A declared missing or invalid file is reported in the application log.
 
-Compatibility `<Require>` and `<Forbid>` messages can likewise retain their default text and contain translated `<Description lang="...">` children:
+Compatibility `<Require>`, `<Recommend>` and `<Forbid>` messages can likewise retain their default text and contain translated `<Description lang="...">` children:
 
 ```xml
 <Require ModID="11111111-2222-3333-4444-555555555555">Requires another mod.
@@ -371,6 +371,23 @@ Exact versions break each time the other mod is updated. To name a range instead
 Range versions are compared part by part, as numbers separated by dots: `1.10` comes after `1.9`, and `1`, `1.0` and `1.00` are the same version. Write versions the same way the other mod writes its own `<Version>` (`1.25` is read as minor version 25, which comes after `1.3`). A bound that is not a number, such as `1.3b`, is ignored.
 
 `Versions` can be combined with a range; the rule then applies to the listed versions and to every version in the range. A `Require` is met when the installed version of the other mod is in the list or in the range. A `Forbid` blocks only the versions in the list or in the range. When a rule is not met, Junction VIII names the versions it needs, for example "Companion mod (1.3 or later)".
+
+### Recommended Mods
+
+Use `<Recommend>` for a mod that goes well with yours but is not needed. It takes the same `Versions`, `MinVersion` and `MaxVersion` attributes as `<Require>`:
+
+```xml
+<Compatibility>
+  <Recommend ModID="11111111-2222-3333-4444-555555555555"
+             MinVersion="1.3">Companion mod: sharper battle textures</Recommend>
+</Compatibility>
+```
+
+A recommendation is only advice. It never stops your mod from being turned on or the game from being launched. When the player turns your mod on, Junction VIII lists the recommended mods that are not in use yet and offers to turn them on, or to download them when they are in a subscribed catalog. The player can refuse, or choose not to be asked again for your mod. A recommended mod that conflicts with an active one is not listed.
+
+Write the name of the other mod in the text, then why it is worth using: the player may not have that mod, and Junction VIII then has only this text to show. Versions of Junction VIII without this feature ignore `<Recommend>`.
+
+### Option Constraints
 
 `<Setting>` expresses constraints between configuration options in two mods:
 

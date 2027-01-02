@@ -1515,4 +1515,17 @@ Junction VIII pode reparar isto para você automaticamente. Apenas insira um dos
   <system:String x:Key="IroSkip">Ignorar</system:String>
   <system:String x:Key="IroSkipAll">Ignorar tudo</system:String>
   <system:String x:Key="IroConfirmPackOverwrite">{0} já existe. Substituí-lo?</system:String>
+  <system:String x:Key="RecommendedMods">Mods Recomendados</system:String>
+  <system:String
+    x:Key="ModWorksBestWithTheFollowingMods"
+    xml:space="preserve">{0} funciona melhor com os seguintes mods:
+{1}
+Eles são opcionais. Deseja usá-los também?</system:String>
+  <system:String
+    x:Key="ModWorksBestWithUnavailableMods"
+    xml:space="preserve">{0} funciona melhor com os seguintes mods:
+{1}
+Eles são opcionais: você pode jogar sem eles.</system:String>
+  <system:String x:Key="RecommendedModToDownload">{0} [para baixar]</system:String>
+  <system:String x:Key="RecommendedModNotInCatalogs">{0} [fora dos seus catálogos]</system:String>
 </ResourceDictionary>

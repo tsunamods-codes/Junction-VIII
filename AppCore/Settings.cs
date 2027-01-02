@@ -161,6 +161,11 @@ namespace Iros.Workshop
 
         public ColumnSettings UserColumnSettings { get; set; }
 
+        /// <summary>
+        /// IDs of the mods whose recommended mods the user asked not to be told about again.
+        /// </summary>
+        public List<Guid> MutedRecommendations { get; set; }
+
         public Settings()
         {
             ExtraFolders = new List<string>();
@@ -173,6 +178,7 @@ namespace Iros.Workshop
             IsFirstStart = false;
             GameLaunchSettings = LaunchSettings.DefaultSettings();
             UserColumnSettings = new ColumnSettings();
+            MutedRecommendations = new List<Guid>();
         }
 
         public bool HasOption(GeneralOptions option)

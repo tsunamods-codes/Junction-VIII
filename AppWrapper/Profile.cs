@@ -1149,6 +1149,9 @@ namespace AppWrapper
     public class Compatibility
     {
         public List<CompatEntry> Requires { get; set; }
+
+        /// <summary>Mods that go well with this one. Advice only: they never block it.</summary>
+        public List<CompatEntry> Recommends { get; set; }
         public List<CompatEntry> Forbids { get; set; }
         public List<CompatSetting> Settings { get; set; }
 
@@ -1157,12 +1160,17 @@ namespace AppWrapper
             if (n == null)
             {
                 Requires = new List<CompatEntry>();
+                Recommends = new List<CompatEntry>();
                 Forbids = new List<CompatEntry>();
                 Settings = new List<CompatSetting>();
             }
             else
             {
                 Requires = n.SelectNodes("Require")
+                    .Cast<XmlNode>()
+                    .Select(x => new CompatEntry(x))
+                    .ToList();
+                Recommends = n.SelectNodes("Recommend")
                     .Cast<XmlNode>()
                     .Select(x => new CompatEntry(x))
                     .ToList();

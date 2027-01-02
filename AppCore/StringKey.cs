@@ -719,5 +719,10 @@
         IroSkip,
         IroSkipAll,
         IroConfirmPackOverwrite,
+        RecommendedMods,
+        ModWorksBestWithTheFollowingMods,
+        ModWorksBestWithUnavailableMods,
+        RecommendedModToDownload,
+        RecommendedModNotInCatalogs,
     }
 }

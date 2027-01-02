@@ -1378,4 +1378,13 @@ Junction VIII 可以自动修复此问题。只需插入一张游戏光盘并重
   <system:String x:Key="IroSkip">跳过</system:String>
   <system:String x:Key="IroSkipAll">全部跳过</system:String>
   <system:String x:Key="IroConfirmPackOverwrite">{0} 已存在。替换它？</system:String>
+  <system:String x:Key="RecommendedMods">推荐模组</system:String>
+  <system:String x:Key="ModWorksBestWithTheFollowingMods" xml:space="preserve">{0} 推荐搭配下列模组:
+{1}
+这些模组是可选的。要一起使用吗？</system:String>
+  <system:String x:Key="ModWorksBestWithUnavailableMods" xml:space="preserve">{0} 推荐搭配下列模组:
+{1}
+这些模组是可选的，没有它们也可以游戏。</system:String>
+  <system:String x:Key="RecommendedModToDownload">{0} [需要下载]</system:String>
+  <system:String x:Key="RecommendedModNotInCatalogs">{0} [不在您的目录中]</system:String>
 </ResourceDictionary>

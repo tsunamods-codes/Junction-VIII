@@ -1530,4 +1530,17 @@ Junction VIII può riparare il problema automaticamente. Inserisce uno dei disch
   <system:String x:Key="IroSkip">Salta</system:String>
   <system:String x:Key="IroSkipAll">Salta tutto</system:String>
   <system:String x:Key="IroConfirmPackOverwrite">{0} esiste già. Sostituirlo?</system:String>
+  <system:String x:Key="RecommendedMods">Mod Consigliate</system:String>
+  <system:String
+    x:Key="ModWorksBestWithTheFollowingMods"
+    xml:space="preserve">{0} funziona al meglio con le seguenti mod:
+{1}
+Sono facoltative. Vuoi usare anche queste?</system:String>
+  <system:String
+    x:Key="ModWorksBestWithUnavailableMods"
+    xml:space="preserve">{0} funziona al meglio con le seguenti mod:
+{1}
+Sono facoltative: puoi giocare senza.</system:String>
+  <system:String x:Key="RecommendedModToDownload">{0} [da scaricare]</system:String>
+  <system:String x:Key="RecommendedModNotInCatalogs">{0} [non nei tuoi cataloghi]</system:String>
 </ResourceDictionary>
