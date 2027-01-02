@@ -135,11 +135,18 @@ namespace AppUI.Windows
             if (buttons == MessageBoxButton.YesNo)
             {
                 btnOkay.Visibility = Visibility.Hidden;
+                btnCancel.Visibility = Visibility.Hidden;
             }
             else
             {
                 btnYes.Visibility = Visibility.Hidden;
                 btnNo.Visibility = Visibility.Hidden;
+            }
+
+            if (buttons == MessageBoxButton.OK)
+            {
+                btnCancel.Visibility = Visibility.Hidden;
+                btnOkay.Margin = new Thickness(0, 0, 0, 10); // change Margin so the 'OK' button is center
             }
 
             this.DataContext = ViewModel;
@@ -184,6 +191,24 @@ namespace AppUI.Windows
                     buttons,
                     image
                 );
+                window.ShowDialog();
+
+                return window.ViewModel;
+            });
+        }
+
+        /// <summary>
+        /// Shows a message with a 'Do not ask again' checkbox; read it from IsChecked of the result.
+        /// </summary>
+        public static MessageDialogViewModel ShowWithDoNotAskAgain(
+            string prompt,
+            string windowTitle,
+            MessageBoxButton buttons
+        )
+        {
+            return App.Current.Dispatcher.Invoke(() =>
+            {
+                MessageDialogWindow window = new MessageDialogWindow(windowTitle, prompt, buttons);
                 window.ShowDialog();
 
                 return window.ViewModel;

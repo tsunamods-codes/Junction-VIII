@@ -1557,4 +1557,18 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="IroSkip">Παράλειψη</system:String>
   <system:String x:Key="IroSkipAll">Παράλειψη όλων</system:String>
   <system:String x:Key="IroConfirmPackOverwrite">Το {0} υπάρχει ήδη. Αντικατάσταση;</system:String>
+  <system:String x:Key="RecommendedMods">Προτεινόμενες τροποποιήσεις</system:String>
+  <system:String
+    x:Key="ModWorksBestWithTheFollowingMods"
+    xml:space="preserve">Το {0} λειτουργεί καλύτερα με τις εξής τροποποιήσεις:
+{1}
+Είναι προαιρετικές. Θέλετε να τις χρησιμοποιήσετε και αυτές;</system:String>
+  <system:String
+    x:Key="ModWorksBestWithUnavailableMods"
+    xml:space="preserve">Το {0} λειτουργεί καλύτερα με τις εξής τροποποιήσεις:
+{1}
+Είναι προαιρετικές: μπορείτε να παίξετε χωρίς αυτές.</system:String>
+  <system:String x:Key="RecommendedModToDownload">{0} [για λήψη]</system:String>
+  <system:String x:Key="RecommendedModNotInCatalogs"
+    >{0} [δεν υπάρχει στους καταλόγους σας]</system:String>
 </ResourceDictionary>

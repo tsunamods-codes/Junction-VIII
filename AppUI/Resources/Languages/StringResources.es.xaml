@@ -1546,4 +1546,17 @@ Junction VIII puede arreglar esto automáticamente por tí. Simplemente introduc
   <system:String x:Key="IroSkip">Omitir</system:String>
   <system:String x:Key="IroSkipAll">Omitir todo</system:String>
   <system:String x:Key="IroConfirmPackOverwrite">{0} ya existe. ¿Reemplazarlo?</system:String>
+  <system:String x:Key="RecommendedMods">Mods recomendados</system:String>
+  <system:String
+    x:Key="ModWorksBestWithTheFollowingMods"
+    xml:space="preserve">{0} funciona mejor con los siguientes Mods:
+{1}
+Son opcionales. ¿Quieres usarlos también?</system:String>
+  <system:String
+    x:Key="ModWorksBestWithUnavailableMods"
+    xml:space="preserve">{0} funciona mejor con los siguientes Mods:
+{1}
+Son opcionales: puedes jugar sin ellos.</system:String>
+  <system:String x:Key="RecommendedModToDownload">{0} [por descargar]</system:String>
+  <system:String x:Key="RecommendedModNotInCatalogs">{0} [no está en tus catálogos]</system:String>
 </ResourceDictionary>

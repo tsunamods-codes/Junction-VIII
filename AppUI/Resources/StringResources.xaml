@@ -1468,4 +1468,17 @@ Junction VIII can repair this for you automatically. Simply insert one of your g
   <system:String x:Key="IroSkip">Skip</system:String>
   <system:String x:Key="IroSkipAll">Skip All</system:String>
   <system:String x:Key="IroConfirmPackOverwrite">{0} already exists. Replace it?</system:String>
+  <system:String x:Key="RecommendedMods">Recommended Mods</system:String>
+  <system:String
+    x:Key="ModWorksBestWithTheFollowingMods"
+    xml:space="preserve">{0} works best with the following mods:
+{1}
+They are optional. Do you want to use them too?</system:String>
+  <system:String
+    x:Key="ModWorksBestWithUnavailableMods"
+    xml:space="preserve">{0} works best with the following mods:
+{1}
+They are optional: you can play without them.</system:String>
+  <system:String x:Key="RecommendedModToDownload">{0} [to download]</system:String>
+  <system:String x:Key="RecommendedModNotInCatalogs">{0} [not in your catalogs]</system:String>
 </ResourceDictionary>

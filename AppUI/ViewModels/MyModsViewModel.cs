@@ -673,7 +673,11 @@ namespace AppUI.ViewModels
             return selected;
         }
 
-        internal void ToggleActivateMod(Guid modID, bool reloadList = true)
+        internal void ToggleActivateMod(
+            Guid modID,
+            bool reloadList = true,
+            bool showRecommendations = true
+        )
         {
             if (String.IsNullOrWhiteSpace(Sys.Settings.CurrentProfile))
                 return;
@@ -885,6 +889,16 @@ namespace AppUI.ViewModels
                 }
 
                 GameLauncher.SanityCheckSettings();
+
+                if (showRecommendations)
+                {
+                    OfferRecommendedMods(modID, reloadList);
+
+                    foreach (InstalledItem req in pulledIn)
+                    {
+                        OfferRecommendedMods(req.ModID, reloadList);
+                    }
+                }
             }
             else
             {
@@ -895,6 +909,208 @@ namespace AppUI.ViewModels
             {
                 Sys.Ping(modID);
             }
+        }
+
+        private static bool IsModActive(Guid modID)
+        {
+            return Sys.ActiveProfile.ActiveItems.Any(i => i.ModID.Equals(modID));
+        }
+
+        /// <summary>
+        /// Tells the user which mods recommended by an active mod are not in use yet, and turns them on
+        /// or downloads them if they agree. This is only advice: whatever the answer, the mod stays active.
+        /// </summary>
+        private void OfferRecommendedMods(Guid modID, bool reloadList)
+        {
+            InstalledItem mod = Sys.Library.GetItem(modID);
+            List<AppWrapper.CompatEntry> recommends = mod?.GetModInfo()?.Compatibility?.Recommends;
+
+            if (
+                recommends == null
+                || !IsModActive(modID)
+                || Sys.Settings.MutedRecommendations.Contains(modID)
+            )
+            {
+                return;
+            }
+
+            List<InstalledItem> toActivate = new List<InstalledItem>();
+            List<Mod> toDownload = new List<Mod>();
+            List<string> lines = new List<string>();
+
+            foreach (AppWrapper.CompatEntry recommend in recommends)
+            {
+                InstalledItem installed = Sys.Library.GetItem(recommend.ModID);
+
+                if (
+                    installed != null
+                    && recommend.AppliesTo(installed.LatestInstalled.VersionDetails.Version)
+                )
+                {
+                    if (!IsModActive(recommend.ModID) && CanRecommendInstalledMod(installed))
+                    {
+                        toActivate.Add(installed);
+                        lines.Add(RecommendationText(recommend, installed.CachedDetails.Name));
+                    }
+
+                    continue;
+                }
+
+                // not installed, or installed in a version the advice is not about
+                if (
+                    Sys.GetStatus(recommend.ModID)
+                    is ModStatus.Downloading
+                        or ModStatus.Updating
+                        or ModStatus.PendingInstall
+                )
+                {
+                    continue; // already on its way
+                }
+
+                Mod catalogMod = Sys.GetModFromCatalog(recommend.ModID);
+                string name = installed?.CachedDetails.Name ?? catalogMod?.Name;
+
+                if (string.IsNullOrEmpty(name) && string.IsNullOrWhiteSpace(recommend.Description))
+                {
+                    continue; // nothing to tell the user
+                }
+
+                string text = ResourceHelper.NameWithVersionRules(
+                    RecommendationText(recommend, name),
+                    recommend
+                );
+
+                if (catalogMod == null || !recommend.AppliesTo(catalogMod.LatestVersion.Version))
+                {
+                    lines.Add(
+                        string.Format(
+                            ResourceHelper.Get(StringKey.RecommendedModNotInCatalogs),
+                            text
+                        )
+                    );
+                }
+                else if (
+                    GameLanguage.IsSupportedBy(
+                        catalogMod.GameLanguages,
+                        GameLauncher.GetSelectedGameLanguage()
+                    ) && !IsForbiddenByActiveMod(catalogMod.ID, catalogMod.LatestVersion.Version)
+                )
+                {
+                    toDownload.Add(catalogMod);
+                    lines.Add(
+                        string.Format(ResourceHelper.Get(StringKey.RecommendedModToDownload), text)
+                    );
+                }
+            }
+
+            if (!lines.Any())
+            {
+                return;
+            }
+
+            bool canFollow = toActivate.Any() || toDownload.Any();
+            MessageDialogViewModel answer = MessageDialogWindow.ShowWithDoNotAskAgain(
+                string.Format(
+                    ResourceHelper.Get(
+                        canFollow
+                            ? StringKey.ModWorksBestWithTheFollowingMods
+                            : StringKey.ModWorksBestWithUnavailableMods
+                    ),
+                    mod.CachedDetails.Name,
+                    string.Join("\n", lines)
+                ),
+                ResourceHelper.Get(StringKey.RecommendedMods),
+                canFollow ? MessageBoxButton.YesNo : MessageBoxButton.OK
+            );
+
+            if (answer.IsChecked)
+            {
+                Sys.Settings.MutedRecommendations.Add(modID);
+            }
+
+            if (answer.Result != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
+            foreach (InstalledItem recommended in toActivate)
+            {
+                // a mod turned on just before may have turned this one on already
+                if (!IsModActive(recommended.ModID))
+                {
+                    ToggleActivateMod(recommended.ModID, reloadList);
+                }
+            }
+
+            foreach (Mod recommended in toDownload)
+            {
+                Install.DownloadAndInstall(
+                    recommended,
+                    isUpdatingMod: Sys.Library.GetItem(recommended.ID) != null
+                );
+            }
+        }
+
+        /// <summary>
+        /// False when turning on the recommended mod would turn off an active one, or would do nothing
+        /// in the selected game language.
+        /// </summary>
+        private static bool CanRecommendInstalledMod(InstalledItem recommended)
+        {
+            AppWrapper.ModInfo info = recommended.GetModInfo();
+
+            if (
+                !GameLanguage.IsSupportedBy(
+                    info?.GameLanguages,
+                    GameLauncher.GetSelectedGameLanguage()
+                )
+            )
+            {
+                return false;
+            }
+
+            bool forbidsActiveMod =
+                info?.Compatibility?.Forbids.Any(f =>
+                    IsModActive(f.ModID)
+                    && f.AppliesTo(
+                        Sys.Library.GetItem(f.ModID).LatestInstalled.VersionDetails.Version
+                    )
+                ) == true;
+
+            return !forbidsActiveMod
+                && !IsForbiddenByActiveMod(
+                    recommended.ModID,
+                    recommended.LatestInstalled.VersionDetails.Version
+                );
+        }
+
+        private static bool IsForbiddenByActiveMod(Guid modID, decimal version)
+        {
+            return Sys.ActiveProfile.ActiveItems.Any(active =>
+                Sys.Library.GetItem(active.ModID)
+                    ?.GetModInfo()
+                    ?.Compatibility?.Forbids.Any(f => f.ModID.Equals(modID) && f.AppliesTo(version))
+                == true
+            );
+        }
+
+        /// <summary>
+        /// One line of advice: the text of the mod.xml rule, after the name of the recommended mod
+        /// when that name is known and the text does not already give it.
+        /// </summary>
+        private static string RecommendationText(AppWrapper.CompatEntry recommend, string modName)
+        {
+            string text = recommend.Description.Trim();
+
+            if (
+                string.IsNullOrEmpty(modName)
+                || text.Contains(modName, StringComparison.OrdinalIgnoreCase)
+            )
+            {
+                return $"- {text}";
+            }
+
+            return text.Length == 0 ? $"- {modName}" : $"- {modName}: {text}";
         }
 
         internal void DeactivateModsUnsupportedByCurrentGameLanguage()
@@ -984,7 +1200,12 @@ namespace AppUI.ViewModels
         {
             foreach (InstalledModViewModel installedMod in ModList.Where(m => !m.IsActive).ToList())
             {
-                ToggleActivateMod(installedMod.InstallInfo.ModID, reloadList: false); // reload list at the end
+                // every installed mod is being turned on, so there is nothing to recommend
+                ToggleActivateMod(
+                    installedMod.InstallInfo.ModID,
+                    reloadList: false, // reload list at the end
+                    showRecommendations: false
+                );
             }
 
             ReloadModList();
@@ -1001,6 +1222,8 @@ namespace AppUI.ViewModels
             }
 
             Sys.Library.DeleteAndRemoveInstall(installed);
+            // a new install gives its advice again
+            Sys.Settings.MutedRecommendations.Remove(installed.ModID);
             Sys.Message(
                 new WMessage(
                     $"{ResourceHelper.Get(StringKey.Uninstalled)} {installed.CachedDetails.Name}"
